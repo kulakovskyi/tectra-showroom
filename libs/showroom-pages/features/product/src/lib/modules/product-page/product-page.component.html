@@ -111,6 +111,11 @@
         </button>
       </div>
       <button txButton size="large" severity="secondary" outlined fluid (click)="addToCart(true)">Buy now</button>
+      @if (product.size) {
+        <a class="product__room" txButton text fluid icon="home" routerLink="/room" [queryParams]="{ add: product.id }"
+          >Try it in your room</a
+        >
+      }
       <p class="product__note">Free delivery in the EU · 30 days to decide</p>
 
       <p class="product__description">{{ product.description }}</p>

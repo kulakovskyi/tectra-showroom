@@ -25,6 +25,6 @@ export class ShellLayoutComponent {
   }
 
   private isApp(url: string): boolean {
-    return /^\/apps\/[a-z]/.test(url);
+    return /^\/room(\/|\?|#|$)/.test(url);
   }
 }

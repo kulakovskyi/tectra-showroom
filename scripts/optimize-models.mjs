@@ -27,16 +27,6 @@ const MODELS = [
   ['mantel_clock_01', 'mantel-clock', 1024],
   ['potted_plant_02', 'decor-plant', 1024],
   ['fancy_picture_frame_01', 'decor-painting', 1024],
-  ['metal_office_desk', 'desk', 1024],
-  ['classic_laptop', 'laptop', 1024],
-  ['desk_lamp_arm_01', 'desk-lamp', 1024],
-  ['alarm_clock_01', 'alarm-clock', 1024],
-  ['binder_notebook', 'notebook', 1024],
-  ['wooden_bookshelf_worn', 'bookshelf', 1024],
-  ['gallinera_chair', 'work-chair', 1024],
-  ['strawberry_chocolate_cake', 'cake', 1024],
-  ['brass_candleholders', 'candles', 512],
-  ['wooden_candlestick', 'candlestick', 512],
 ];
 const HDRIS = [
   ['studio_small_08', 'studio'],
@@ -104,14 +94,3 @@ for (const [id, name, size] of TEXTURES) {
   }
 }
 
-const EARTH = [
-  ['https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-base/december/world.200412.3x5400x2700.jpg', 'earth-day', 4096, 82],
-  ['https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg', 'earth-night', 4096, 78],
-];
-for (const [url, name, width, quality] of EARTH) {
-  const jpg = join(source, 'earth', `${name}.jpg`);
-  await download(url, jpg);
-  const output = join(root, 'apps', 'showroom', 'public', 'textures', `${name}.webp`);
-  await sharp(jpg).resize(width, width / 2).webp({ quality }).toFile(output);
-  console.log(`textures/${name}.webp: ${Math.round(statSync(output).size / 1024)} KB`);
-}

@@ -13,13 +13,24 @@ import {
   sunDirection,
   Surface,
 } from '@showroom-engine/scene';
-import { EYE_HEIGHT, LOOK_SPEED, NIGHT_LAMP, ROOM_HEIGHT, SELECT_COLOR, WALK_SPEED, WALL_MARGIN, WINDOW_SPEC } from '../data/planner.data';
+import {
+  EYE_HEIGHT,
+  LOOK_SPEED,
+  NIGHT_LAMP,
+  ROOM_HEIGHT,
+  SELECT_COLOR,
+  SMALL_METERS,
+  WALK_SPEED,
+  WALL_MARGIN,
+  WINDOW_SPEC,
+} from '../data/planner.data';
 import { PlacedPiece, PlannerEvents, PlannerView, WalkKeys } from '../types/planner.interface';
 
 interface LivePiece {
   piece: PlacedPiece;
   root: THREE.Group;
   footprint: number;
+  small: boolean;
 }
 
 /** A furnished room you can edit: place, drag and turn pieces, light it for any hour and walk through it. */
@@ -33,6 +44,8 @@ export class PlannerScene extends SceneHost {
   private readonly ring: THREE.Mesh;
   private readonly raycaster = new THREE.Raycaster();
   private readonly pointer = new THREE.Vector2();
+  private readonly probe = new THREE.Raycaster();
+  private readonly probeFrom = new THREE.Vector3();
   private readonly floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
   private selected: string | null = null;
   private dragging: { key: string; offset: THREE.Vector3 } | null = null;
@@ -139,10 +152,16 @@ export class PlannerScene extends SceneHost {
     model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
     root.add(model);
     root.userData['key'] = piece.key;
-    const live: LivePiece = { piece: { ...piece }, root, footprint: (Math.max(size.x, size.z) * scale) / 2 };
+    const live: LivePiece = {
+      piece: { ...piece },
+      root,
+      footprint: (Math.max(size.x, size.z) * scale) / 2,
+      small: piece.meters <= SMALL_METERS,
+    };
     this.pieces.set(piece.key, live);
     this.scene.add(root);
     this.place(live);
+    this.settleAll();
     root.scale.setScalar(0.001);
     live.root.userData['grow'] = 0;
   }
@@ -160,8 +179,7 @@ export class PlannerScene extends SceneHost {
     if (this.selected) {
       const live = this.pieces.get(this.selected);
       if (live) {
-        this.ring.position.x = live.root.position.x;
-        this.ring.position.z = live.root.position.z;
+        this.ring.position.set(live.root.position.x, live.root.position.y + 0.012, live.root.position.z);
         this.ring.scale.setScalar(live.footprint + 0.12);
       }
     }
@@ -174,6 +192,7 @@ export class PlannerScene extends SceneHost {
     if (!live) return;
     live.piece.turn = (live.piece.turn + degrees + 360) % 360;
     this.place(live);
+    this.settleAll();
   }
 
   remove(key: string): void {
@@ -181,6 +200,7 @@ export class PlannerScene extends SceneHost {
     if (!live) return;
     this.scene.remove(live.root);
     this.pieces.delete(key);
+    this.settleAll();
     if (this.selected === key) this.select(null);
   }
 
@@ -215,9 +235,34 @@ export class PlannerScene extends SceneHost {
     this.setHour(this.hour);
   }
 
+  private settleAll(): void {
+    for (const live of this.pieces.values()) if (live.small) this.settle(live);
+  }
+
+  private settle(live: LivePiece): void {
+    const others = [...this.pieces.values()].filter((other) => other !== live && !other.small).map((other) => other.root);
+    let top = 0;
+    if (others.length) {
+      for (const [dx, dz] of [
+        [0, 0],
+        [0.06, 0],
+        [-0.06, 0],
+        [0, 0.06],
+        [0, -0.06],
+      ]) {
+        this.probeFrom.set(live.root.position.x + dx, 6, live.root.position.z + dz);
+        this.probe.set(this.probeFrom, new THREE.Vector3(0, -1, 0));
+        const hit = this.probe.intersectObjects(others, true)[0];
+        if (hit && hit.point.y < 1.6) top = Math.max(top, hit.point.y);
+      }
+    }
+    live.root.position.y = top;
+  }
+
   private place(live: LivePiece): void {
     this.clampPiece(live);
-    live.root.position.set(live.piece.x, 0, live.piece.z);
+    live.root.position.x = live.piece.x;
+    live.root.position.z = live.piece.z;
     live.root.rotation.y = THREE.MathUtils.degToRad(live.piece.turn);
   }
 
@@ -226,7 +271,8 @@ export class PlannerScene extends SceneHost {
     const limitZ = Math.max(0, this.size.depth / 2 - live.footprint * 0.7);
     live.piece.x = THREE.MathUtils.clamp(live.piece.x, -limitX, limitX);
     live.piece.z = THREE.MathUtils.clamp(live.piece.z, -limitZ, limitZ);
-    live.root.position.set(live.piece.x, 0, live.piece.z);
+    live.root.position.x = live.piece.x;
+    live.root.position.z = live.piece.z;
   }
 
   private walk(dt: number): void {
@@ -300,6 +346,7 @@ export class PlannerScene extends SceneHost {
     live.piece.x = point.x + this.dragging.offset.x;
     live.piece.z = point.z + this.dragging.offset.z;
     this.clampPiece(live);
+    if (live.small) this.settle(live);
     this.canvas.style.cursor = 'grabbing';
   };
 
@@ -309,6 +356,7 @@ export class PlannerScene extends SceneHost {
     if (!this.dragging) return;
     const live = this.pieces.get(this.dragging.key);
     if (live) this.events.move?.(live.piece.key, live.piece.x, live.piece.z);
+    this.settleAll();
     this.dragging = null;
     this.controls.enabled = this.view === 'orbit';
     this.canvas.style.cursor = '';

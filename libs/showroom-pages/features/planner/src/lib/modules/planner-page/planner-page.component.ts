@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type { PlacedPiece, PlannerScene, PlannerView } from '@showroom-engine/planner';
 import { CartService, defaultChoices, formatMoney, Product, realMeters, StageService, StoreService } from '@showroom-pages/shared/store';
 import { TxIcon } from '@tectra-ng/icons';
@@ -54,6 +54,8 @@ export class PlannerPageComponent {
   private cartService = inject(CartService);
   private toastService = inject(TxToastService);
   private document = inject(DOCUMENT);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
   private stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private scene: PlannerScene | null = null;
   private counter = 0;
@@ -107,6 +109,12 @@ export class PlannerPageComponent {
       });
       await this.apply(this.initialPlan());
       this.ready.set(true);
+      const wanted = this.storeService.product(this.route.snapshot.queryParamMap.get('add') ?? '');
+      if (wanted?.size) {
+        await this.addProduct(wanted);
+        this.toastService.success(`${wanted.name} is in your room — drag it where it belongs`);
+        void this.router.navigate([], { queryParams: {}, replaceUrl: true });
+      }
     });
     const view = this.document.defaultView;
     const down = (event: KeyboardEvent) => this.key(event, true);

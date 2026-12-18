@@ -59,8 +59,8 @@ export function buildRoom(spec: RoomSpec, floor: Surface, wall: Surface, wallTin
     new THREE.MeshStandardMaterial({
       map: floorMaps.color,
       normalMap: floorMaps.normal,
-      roughnessMap: floorMaps.rough,
-      envMapIntensity: 0.8,
+      roughness: 0.93,
+      envMapIntensity: 0.32,
     }),
   );
   floorMesh.receiveShadow = true;

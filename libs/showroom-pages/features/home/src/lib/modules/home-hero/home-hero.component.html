@@ -9,11 +9,7 @@
     <p class="hero__text">{{ hero.text }}</p>
     <div class="hero__actions">
       <a txButton size="large" rounded routerLink="/shop" icon="arrow-right">{{ hero.cta }}</a>
-      @if (product(); as product) {
-        <a txButton size="large" rounded severity="secondary" outlined [routerLink]="['/p', product.id]"
-          >Configure the {{ product.name.split(' ')[0] }}</a
-        >
-      }
+      <a txButton size="large" rounded severity="secondary" outlined routerLink="/room" icon="home">Furnish a room</a>
     </div>
   </div>
   @if (swatch(); as option) {

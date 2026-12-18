@@ -23,38 +23,17 @@
       "@showroom-engine/core": [
         "./libs/showroom-engine/core/src/index.ts"
       ],
-      "@showroom-engine/focus": [
-        "./libs/showroom-engine/focus/src/index.ts"
-      ],
-      "@showroom-engine/globe": [
-        "./libs/showroom-engine/globe/src/index.ts"
-      ],
       "@showroom-engine/planner": [
         "./libs/showroom-engine/planner/src/index.ts"
-      ],
-      "@showroom-engine/postcard": [
-        "./libs/showroom-engine/postcard/src/index.ts"
       ],
       "@showroom-engine/scene": [
         "./libs/showroom-engine/scene/src/index.ts"
       ],
-      "@showroom-engine/sound": [
-        "./libs/showroom-engine/sound/src/index.ts"
-      ],
       "@showroom-engine/stage": [
         "./libs/showroom-engine/stage/src/index.ts"
       ],
-      "@showroom-pages/apps": [
-        "./libs/showroom-pages/features/apps/src/index.ts"
-      ],
       "@showroom-pages/cart": [
         "./libs/showroom-pages/features/cart/src/index.ts"
-      ],
-      "@showroom-pages/focus": [
-        "./libs/showroom-pages/features/focus/src/index.ts"
-      ],
-      "@showroom-pages/globe": [
-        "./libs/showroom-pages/features/globe/src/index.ts"
       ],
       "@showroom-pages/home": [
         "./libs/showroom-pages/features/home/src/index.ts"
@@ -64,9 +43,6 @@
       ],
       "@showroom-pages/planner": [
         "./libs/showroom-pages/features/planner/src/index.ts"
-      ],
-      "@showroom-pages/postcard": [
-        "./libs/showroom-pages/features/postcard/src/index.ts"
       ],
       "@showroom-pages/product": [
         "./libs/showroom-pages/features/product/src/index.ts"
@@ -85,9 +61,6 @@
       ],
       "@showroom-pages/shop": [
         "./libs/showroom-pages/features/shop/src/index.ts"
-      ],
-      "@showroom-pages/studio": [
-        "./libs/showroom-pages/features/studio/src/index.ts"
       ]
     }
   },
