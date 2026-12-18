@@ -37,3 +37,8 @@ export function lineKey(productId: string, choices: Record<string, string>, extr
     .map(([option, choice]) => `${option}=${choice}`);
   return [productId, ...picked, ...[...extras].sort()].join('|');
 }
+
+/** The product's largest real side in metres, from its size in centimetres (one metre when unknown). */
+export function realMeters(product: Product): number {
+  return product.size ? Math.max(...product.size) / 100 : 1;
+}

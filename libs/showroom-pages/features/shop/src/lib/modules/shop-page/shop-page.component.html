@@ -14,6 +14,7 @@
   <tx-select
     class="shop__sort"
     ariaLabel="Sort"
+    placeholder="Sort by"
     [options]="sorts"
     optionLabel="label"
     optionValue="value"
@@ -22,6 +23,9 @@
   />
 </div>
 <p class="shop__count" aria-live="polite">{{ products().length }} {{ products().length === 1 ? 'piece' : 'pieces' }}</p>
+@if (showSaved() && products().length === 0) {
+  <p class="shop__empty">Nothing saved yet. Tap the heart on any piece to keep it here.</p>
+}
 <div class="shop__grid">
   @for (product of products(); track track(product); let index = $index) {
     <shw-product-card [product]="product" [style.animation-delay.ms]="index * 60" />

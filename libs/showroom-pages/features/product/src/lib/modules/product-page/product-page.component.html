@@ -1,6 +1,6 @@
 @if (product(); as product) {
   <section class="product">
-    <shw-product-stage class="product__stage" [hotspots]="product.hotspots ?? []" />
+    <shw-product-stage class="product__stage" [hotspots]="product.hotspots ?? []" [size]="product.size" />
     <div class="product__panel">
       <nav class="product__crumbs" aria-label="Breadcrumb">
         <a routerLink="/shop">Shop</a>
@@ -10,7 +10,30 @@
       @if (product.badge) {
         <tx-tag [value]="product.badge" severity="contrast" rounded size="small" />
       }
-      <h1 class="product__name">{{ product.name }}</h1>
+      <div class="product__title-row">
+        <h1 class="product__name">{{ product.name }}</h1>
+        <div class="product__title-actions">
+          <button
+            txButton
+            text
+            rounded
+            [icon]="wishlistService.has(product.id) ? 'heart-fill' : 'heart'"
+            [attr.aria-pressed]="wishlistService.has(product.id)"
+            [attr.aria-label]="wishlistService.has(product.id) ? 'Remove from saved' : 'Save for later'"
+            [txTooltip]="wishlistService.has(product.id) ? 'Saved' : 'Save for later'"
+            (click)="toggleSaved(product.id)"
+          ></button>
+          <button
+            txButton
+            text
+            rounded
+            icon="share-alt"
+            aria-label="Share this configuration"
+            txTooltip="Share this configuration"
+            (click)="share(product.name)"
+          ></button>
+        </div>
+      </div>
       @if (product.rating) {
         <div class="product__rating">
           <tx-rating [ngModel]="product.rating" readonly allowHalf size="small" [ariaLabel]="product.rating + ' out of 5'" />
@@ -74,6 +97,7 @@
 
       <div class="product__buy">
         <tx-input-number
+          placeholder="1"
           class="product__quantity"
           showButtons
           [min]="1"

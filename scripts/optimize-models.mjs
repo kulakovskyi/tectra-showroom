@@ -17,8 +17,26 @@ const MODELS = [
   ['modern_ceiling_lamp_01', 'pendant-lamp', 1024],
   ['potted_plant_04', 'succulent', 1024],
   ['throw_pillows_01', 'pillows', 1024],
+  ['Rockingchair_01', 'rocking-chair', 1024],
+  ['dining_chair_02', 'dining-chair', 1024],
+  ['GreenChair_01', 'salon-chair', 1024],
+  ['round_wooden_table_01', 'round-table', 1024],
+  ['brass_vase_01', 'brass-vase', 1024],
+  ['ceramic_vase_03', 'tall-vase', 1024],
+  ['vintage_oil_lamp', 'oil-lamp', 1024],
+  ['mantel_clock_01', 'mantel-clock', 1024],
+  ['potted_plant_02', 'decor-plant', 1024],
+  ['fancy_picture_frame_01', 'decor-painting', 1024],
 ];
-const HDRIS = [['studio_small_08', 'studio']];
+const HDRIS = [
+  ['studio_small_08', 'studio'],
+  ['lebombo', 'room'],
+];
+
+const TEXTURES = [
+  ['herringbone_parquet', 'floor', '2k'],
+  ['beige_wall_001', 'wall', '1k'],
+];
 
 if (!source) {
   console.error('Usage: npm run models -- <empty folder for the downloaded sources>');
@@ -56,4 +74,22 @@ for (const [id, name] of HDRIS) {
   const output = join(root, 'apps', 'showroom', 'public', 'env', `${name}.hdr`);
   await download(files.hdri['1k'].hdr.url, output);
   console.log(`env/${name}.hdr: ${Math.round(statSync(output).size / 1024)} KB`);
+}
+
+const sharp = (await import('sharp')).default;
+const MAPS = [
+  ['Diffuse', 'color'],
+  ['nor_gl', 'normal'],
+  ['Rough', 'rough'],
+];
+for (const [id, name, size] of TEXTURES) {
+  const files = await (await fetch(`https://api.polyhaven.com/files/${id}`)).json();
+  for (const [map, suffix] of MAPS) {
+    const jpg = join(source, 'textures', `${id}_${suffix}_${size}.jpg`);
+    await download(files[map][size].jpg.url, jpg);
+    const output = join(root, 'apps', 'showroom', 'public', 'textures', `${name}-${suffix}.webp`);
+    mkdirSync(dirname(output), { recursive: true });
+    await sharp(jpg).webp({ quality: suffix === 'color' ? 84 : 78 }).toFile(output);
+    console.log(`textures/${name}-${suffix}.webp: ${Math.round(statSync(output).size / 1024)} KB`);
+  }
 }

@@ -34,3 +34,14 @@ export interface StagedProduct {
   materials: StagedMaterial[];
   box: THREE.Box3;
 }
+
+export interface RoomSurface {
+  color: THREE.Texture;
+  normal: THREE.Texture;
+  rough: THREE.Texture;
+}
+
+export interface RoomSet {
+  group: THREE.Group;
+  environment: THREE.Texture;
+}

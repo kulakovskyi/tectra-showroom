@@ -65,3 +65,14 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+.shw-stage-swap::view-transition-old(shw-stage),
+::view-transition-old(shw-header) {
+  display: none;
+}
+
+.shw-stage-swap::view-transition-new(shw-stage),
+::view-transition-new(shw-header),
+::view-transition-group(shw-header) {
+  animation: none;
+}

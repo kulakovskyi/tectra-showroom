@@ -50,6 +50,7 @@ export interface Product {
   extras?: ProductExtra[];
   details?: ProductDetail[];
   stage?: { backdrop?: [string, string]; podium?: string };
+  size?: [number, number, number];
 }
 
 /** A feature with an icon. */
@@ -80,7 +81,8 @@ export type HomeBlock =
   | { type: 'story'; eyebrow?: string; title: string; text: string; product: string; cta?: { label: string; url: string } }
   | { type: 'testimonials'; title?: string; items: Testimonial[] }
   | { type: 'faq'; title?: string; items: FaqItem[] }
-  | { type: 'newsletter'; title: string; text?: string; button: string; email: string };
+  | { type: 'newsletter'; title: string; text?: string; button: string; email: string }
+  | { type: 'look'; eyebrow?: string; title: string; text?: string; items: LookPlacement[] };
 
 /** A link on the link page. */
 export interface LinkItem {
@@ -144,4 +146,12 @@ export interface OrderLink {
   channel: 'email' | 'whatsapp' | 'telegram';
   url: string;
   copy: boolean;
+}
+
+/** A product placed in a composed room shot: where on the floor (metres), its turn (degrees) and its colours. */
+export interface LookPlacement {
+  product: string;
+  at: [number, number];
+  turn: number;
+  choices?: Record<string, string>;
 }

@@ -44,6 +44,20 @@
   color: var(--shw-ink);
 }
 
+.product__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.product__title-actions {
+  display: flex;
+  gap: 2px;
+  padding-top: 6px;
+}
+
 .product__name {
   margin: 0;
   font-size: clamp(34px, 4vw, 52px);

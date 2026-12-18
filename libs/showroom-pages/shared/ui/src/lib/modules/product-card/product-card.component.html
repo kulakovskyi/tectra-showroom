@@ -39,3 +39,13 @@
     </div>
   </div>
 </a>
+<button
+  class="card__save"
+  type="button"
+  [class.card__save--on]="wishlistService.has(product().id)"
+  [attr.aria-pressed]="wishlistService.has(product().id)"
+  [attr.aria-label]="(wishlistService.has(product().id) ? 'Remove ' : 'Save ') + product().name"
+  (click)="wishlistService.toggle(product().id)"
+>
+  <tx-icon [name]="wishlistService.has(product().id) ? 'heart-fill' : 'heart'" />
+</button>

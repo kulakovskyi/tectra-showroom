@@ -27,11 +27,14 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
 - **A live photo studio.** Every product stands on a podium in soft HDRI studio light with a real shadow. Drag to turn it, scroll or pinch to zoom; it turns by itself when left alone, and swaps smoothly to the next product.
 - **A configurator that recolours the model.** Swatches recolour upholstery, wood, glaze or fabric on the model itself — hue, saturation, brightness or a tint, limited to the right parts of the texture — and the price follows every choice, extra and quantity.
 - **Hotspots.** Dots on the model open short stories about the details, and the camera flies to them.
+- **See it in a room, at real size.** One switch moves the product from the studio into a furnished room with a parquet floor and plaster walls; another draws its width, depth and height on the model.
+- **Shop the look.** A furnished room on the home page, rendered from your products, with a dot on every piece, its price and one button to add the whole look to the cart.
+- **Saved pieces and shareable configurations.** Hearts on every product, a saved filter in the shop, and the chosen colours kept in the address so a link opens the same configuration.
 - **A shop.** Categories, sorting and product cards whose pictures the 3D stage paints, in the default colour, at load.
 - **A cart and a checkout without a server.** The cart stays in the browser. A three-step checkout (details, delivery, send) prepares the order as an e-mail, a WhatsApp message or a Telegram message to the shop — no payment provider, no backend, nothing to keep running.
-- **A home page from blocks.** A hero with the product in 3D and a colour picker right in it, then any of: collection, features, story, testimonials, FAQ, newsletter.
+- **A home page from blocks.** A hero with the product in 3D and a colour picker right in it, then any of: collection, features, shop the look, story, testimonials, FAQ, newsletter.
 - **A link-in-bio page.** Your links, a turning product and your favourites, for the profile link on social networks.
-- **Fast.** 113 kB (gzip) to first paint; three.js and the models load after the page is up. Each model is 0.1–0.9 MB.
+- **Fast.** 113 kB (gzip) to first paint; three.js and the models load after the page is up. Each model is 0.2–0.9 MB.
 
 <table>
   <tr>
@@ -41,6 +44,10 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
   <tr>
     <td><img src="docs/screens/recolor.jpg" alt="The lounge chair recoloured in sage and oxblood while the walnut shell stays walnut" /></td>
     <td><img src="docs/screens/shop.jpg" alt="The shop with tables, a vase, a pendant lamp and cushions" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screens/room.jpg" alt="The salon chair in a furnished room at real size" /></td>
+    <td><img src="docs/screens/look.jpg" alt="Shop the look: a living room with a dot on every piece" /></td>
   </tr>
   <tr>
     <td><img src="docs/screens/cart.jpg" alt="The cart with two vases in different glazes" /></td>
@@ -90,6 +97,15 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
     "blocks": [
       { "type": "featured", "title": "The collection", "products": ["lounge-chair", "vase"] },
       { "type": "features", "items": [{ "icon": "truck", "title": "Free delivery", "text": "…" }] },
+      {
+        "type": "look",
+        "eyebrow": "Shop the look",
+        "title": "One room",
+        "items": [
+          { "product": "sofa", "at": [0, -0.75], "turn": 0 },
+          { "product": "ottoman", "at": [-1.15, 0.75], "turn": 15, "choices": { "leather": "cognac" } },
+        ],
+      },
       { "type": "story", "title": "…", "text": "…", "product": "lounge-chair", "cta": { "label": "Configure", "url": "/p/lounge-chair" } },
       { "type": "testimonials", "items": [{ "quote": "…", "name": "Mara L.", "rating": 5 }] },
       { "type": "faq", "items": [{ "question": "…", "answer": "…" }] },
@@ -116,6 +132,7 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
       "rating": 4.8,
       "reviews": 124,
       "hotspots": [{ "at": [0.5, 0.62, 0.78], "title": "Aniline leather", "text": "…" }],
+      "size": [82, 86, 98],
       "options": [
         {
           "id": "leather",
@@ -149,7 +166,7 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
 }
 ```
 
-Icons are names from [tectra icons](https://tectra-ng.com/icons). Hotspot `at` is a point in the product's bounding box, from `[0, 0, 0]` (left, bottom, back) to `[1, 1, 1]`.
+Icons are names from [tectra icons](https://tectra-ng.com/icons). Hotspot `at` is a point in the product's bounding box, from `[0, 0, 0]` (left, bottom, back) to `[1, 1, 1]`; the dot then snaps onto the model's surface. `size` is width, depth and height in centimetres: it scales the product in the room view and labels the Size overlay. In a `look` block, `at` is a place on the floor in metres from the middle of the room, `turn` a rotation in degrees and `choices` the colours shown.
 
 ### Recolouring a model
 
@@ -188,7 +205,7 @@ Details and rules: [ARCHITECTURE.md](ARCHITECTURE.md). Contributions: [CONTRIBUT
 
 ## Credits
 
-The demo store, Halden, and its people are made up. The 3D models and the studio light are from [Poly Haven](https://polyhaven.com) (CC0) — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+The demo store, Halden, and its people are made up. The 3D models, the light and the room textures are from [Poly Haven](https://polyhaven.com) (CC0) — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## License
 

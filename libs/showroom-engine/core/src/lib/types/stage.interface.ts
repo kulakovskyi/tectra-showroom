@@ -28,9 +28,15 @@ export interface ScreenPoint {
   visible: boolean;
 }
 
+/** Where the product stands: a photo studio with a podium, or a real room (the HDRI projected on the floor) at real size. */
+export type StageMode = 'studio' | 'room';
+
 /** Look of the stage around the product. */
 export interface StageOptions {
   environment: string;
+  room: string;
+  floor: string;
+  wall: string;
   backdrop: [string, string];
   podium: string;
   autoRotate: boolean;
@@ -48,4 +54,19 @@ export interface StageFraming {
   x: number;
   y: number;
   distance: number;
+}
+
+/** One product in a composed room shot: its model, colours, place on the floor (metres), turn (degrees) and real size (largest side, metres). */
+export interface LookItem {
+  url: string;
+  look: ProductLook;
+  at: [number, number];
+  turn: number;
+  meters: number;
+}
+
+/** A rendered room shot and where each item's dot goes, in fractions of the picture. */
+export interface LookShot {
+  image: string;
+  points: { x: number; y: number }[];
 }

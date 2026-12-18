@@ -10,7 +10,15 @@
         <ng-template txStepPanelContent let-activate>
           <form class="checkout__form" (ngSubmit)="contactReady() && activate(2)">
             <tx-field label="Name" required>
-              <input txInput name="name" autocomplete="name" [ngModel]="contact().name" (ngModelChange)="update('name', $event)" required />
+              <input
+                txInput
+                name="name"
+                placeholder="Alex Morgan"
+                autocomplete="name"
+                [ngModel]="contact().name"
+                (ngModelChange)="update('name', $event)"
+                required
+              />
             </tx-field>
             <div class="checkout__row">
               <tx-field label="E-mail" required>
@@ -18,6 +26,7 @@
                   txInput
                   type="email"
                   name="email"
+                  placeholder="you@example.com"
                   autocomplete="email"
                   [ngModel]="contact().email"
                   (ngModelChange)="update('email', $event)"
@@ -29,6 +38,7 @@
                   txInput
                   type="tel"
                   name="phone"
+                  placeholder="+48 600 000 000"
                   autocomplete="tel"
                   [ngModel]="contact().phone"
                   (ngModelChange)="update('phone', $event)"
@@ -39,6 +49,7 @@
               <textarea
                 txTextarea
                 name="address"
+                placeholder="Street and number, postcode, city, country"
                 rows="3"
                 autocomplete="street-address"
                 [ngModel]="contact().address"
@@ -70,7 +81,14 @@
             }
           </tx-radio-group>
           <tx-field label="Note for the studio">
-            <textarea txTextarea name="note" rows="2" [ngModel]="contact().note" (ngModelChange)="update('note', $event)"></textarea>
+            <textarea
+              txTextarea
+              name="note"
+              placeholder="A doorbell code, a preferred day, a gift note…"
+              rows="2"
+              [ngModel]="contact().note"
+              (ngModelChange)="update('note', $event)"
+            ></textarea>
           </tx-field>
           <div class="checkout__actions">
             <button txButton rounded text (click)="activate(1)">Back</button>

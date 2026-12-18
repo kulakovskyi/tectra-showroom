@@ -16,6 +16,62 @@
         </div>
       </section>
     }
+    @case ('look') {
+      <section class="block block--look" aria-labelledby="look-title">
+        <header class="look__head">
+          @if (block.eyebrow) {
+            <p class="block__eyebrow">{{ block.eyebrow }}</p>
+          }
+          <h2 class="block__title" id="look-title">{{ block.title }}</h2>
+          @if (block.text) {
+            <p class="block__text">{{ block.text }}</p>
+          }
+        </header>
+        @let shot = lookOf($index);
+        @let items = placed(block.items);
+        <div class="look__frame" [class.look__frame--ready]="!!shot?.image" (click)="openDot.set(null)">
+          @if (shot?.image) {
+            <img class="look__image" [src]="shot!.image" alt="A living room furnished with pieces from the collection" />
+            @for (item of items; track item.product.id; let i = $index) {
+              @let point = shot!.points[i];
+              @let key = $index + '-' + item.product.id;
+              <div
+                class="look__spot"
+                [style.left.%]="point.x * 100"
+                [style.top.%]="point.y * 100"
+                [class.look__spot--open]="openDot() === key"
+              >
+                <button
+                  class="look__dot"
+                  type="button"
+                  [attr.aria-expanded]="openDot() === key"
+                  [attr.aria-label]="item.product.name"
+                  (click)="$event.stopPropagation(); toggleDot(key)"
+                ></button>
+                <a
+                  class="look__card"
+                  [routerLink]="['/p', item.product.id]"
+                  [queryParams]="item.choices"
+                  (click)="$event.stopPropagation()"
+                >
+                  <span class="look__name">{{ item.product.name }}</span>
+                  <span class="look__price">{{ priceOf(item) }}</span>
+                  <tx-icon name="arrow-right" />
+                </a>
+              </div>
+            }
+          } @else {
+            <div class="look__loading">Setting up the room…</div>
+          }
+        </div>
+        <div class="look__bar">
+          <p class="look__total">
+            {{ items.length }} pieces · <strong>{{ lookTotal(block.items) }}</strong>
+          </p>
+          <button txButton rounded icon="shopping-bag" (click)="addLook(block.items)">Add the whole look</button>
+        </div>
+      </section>
+    }
     @case ('features') {
       <section class="block block--features">
         @for (item of block.items; track item.title) {

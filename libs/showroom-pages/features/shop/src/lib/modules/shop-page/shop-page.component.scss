@@ -36,6 +36,16 @@
   margin-top: 40px;
 }
 
+.shop__right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.shop__empty {
+  color: var(--shw-ink-soft);
+}
+
 .shop__sort {
   width: 220px;
 }

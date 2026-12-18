@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { DOCUMENT, Location } from '@angular/common';
+import { TxTooltip } from '@tectra-ng/ui/tooltip';
 import {
   CartService,
   defaultChoices,
   Product,
-  ProductOption,
   productLook,
+  ProductOption,
   StageService,
   StoreService,
   unitPrice,
+  WishlistService,
 } from '@showroom-pages/shared/store';
 import { ProductCardComponent } from '@showroom-pages/shared/ui';
 import { TxAccordion, TxAccordionContent, TxAccordionHeader, TxAccordionPanel } from '@tectra-ng/ui/accordion';
@@ -43,6 +46,7 @@ import { ProductStageComponent } from '../product-stage/product-stage.component'
     TxRating,
     TxSelectButton,
     TxTag,
+    TxTooltip,
   ],
   templateUrl: './product-page.component.html',
   styleUrl: './product-page.component.scss',
@@ -55,6 +59,10 @@ export class ProductPageComponent {
   private stageService = inject(StageService);
   private toastService = inject(TxToastService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private document = inject(DOCUMENT);
+  private location = inject(Location);
+  protected wishlistService = inject(WishlistService);
   protected product = computed(() => this.storeService.product(this.id()));
   protected currency = computed(() => this.storeService.config()?.currency ?? 'EUR');
   protected choices = signal<Record<string, string>>({});
@@ -81,7 +89,7 @@ export class ProductPageComponent {
       const product = this.product();
       if (!product) return;
       untracked(() => {
-        const choices = defaultChoices(product);
+        const choices = this.choicesFromUrl(product);
         this.choices.set(choices);
         this.extras.set([]);
         this.quantity.set(1);
@@ -91,7 +99,15 @@ export class ProductPageComponent {
     effect(() => {
       const product = this.product();
       const choices = this.choices();
-      if (product) untracked(() => this.stageService.setLook(productLook(product, choices)));
+      if (!product) return;
+      untracked(() => {
+        this.stageService.setLook(productLook(product, choices));
+        const defaults = defaultChoices(product);
+        const changed = Object.fromEntries(Object.entries(choices).filter(([option, choice]) => defaults[option] !== choice));
+        const query = new URLSearchParams(changed).toString();
+        const path = this.location.path().split('?')[0];
+        if (this.location.path() !== (query ? `${path}?${query}` : path)) this.location.replaceState(path, query);
+      });
     });
   }
 
@@ -144,6 +160,39 @@ export class ProductPageComponent {
       currency: store?.currency ?? 'EUR',
       maximumFractionDigits: 0,
     }).format(amount);
+  }
+
+  protected toggleSaved(id: string): void {
+    const saved = this.wishlistService.toggle(id);
+    this.toastService.info(
+      saved ? 'Saved for later' : 'Removed from saved',
+      saved ? { actions: [{ label: 'See saved', run: () => void this.router.navigate(['/shop'], { queryParams: { saved: 1 } }) }] } : {},
+    );
+  }
+
+  protected async share(name: string): Promise<void> {
+    const view = this.document.defaultView;
+    if (!view) return;
+    const url = view.location.href;
+    try {
+      if (view.navigator.share) await view.navigator.share({ title: name, url });
+      else {
+        await view.navigator.clipboard.writeText(url);
+        this.toastService.success('Link to this configuration copied');
+      }
+    } catch {
+      return;
+    }
+  }
+
+  private choicesFromUrl(product: Product): Record<string, string> {
+    const params = this.route.snapshot.queryParamMap;
+    const choices = defaultChoices(product);
+    for (const option of product.options ?? []) {
+      const wanted = params.get(option.id);
+      if (wanted && option.choices.some((choice) => choice.id === wanted)) choices[option.id] = wanted;
+    }
+    return choices;
   }
 
   protected back(): void {

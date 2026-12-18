@@ -1,9 +1,9 @@
 import { DOCUMENT } from '@angular/common';
 import { inject, Injectable, signal } from '@angular/core';
-import { HotspotSpec, ProductLook, ScreenPoint, StageFraming } from '@showroom-engine/core';
+import { HotspotSpec, LookShot, ProductLook, ScreenPoint, StageFraming, StageMode } from '@showroom-engine/core';
 import type { ShowroomStage } from '@showroom-engine/stage';
 import { SNAPSHOT_SIZE } from '../data/store.data';
-import { productLook } from '../functions/pricing.function';
+import { productLook, realMeters } from '../functions/pricing.function';
 import { Product } from '../types/store.interface';
 import { StoreService } from './store.service';
 
@@ -18,6 +18,9 @@ export class StageService {
   readonly loaded = signal(false);
   readonly failed = signal(false);
   readonly snapshots = signal<Record<string, string>>({});
+  readonly mode = signal<StageMode>('studio');
+  readonly looks = signal<Record<string, LookShot | null>>({});
+  private product: Product | null = null;
 
   async attach(
     host: HTMLElement,
@@ -47,8 +50,50 @@ export class StageService {
     const brand = this.storeService.config()?.brand;
     const backdrop = product.stage?.backdrop ?? brand?.backdrop;
     if (backdrop) stage.setBackdrop(backdrop[0], backdrop[1], product.stage?.podium ?? brand?.podium);
+    this.product = product;
+    if (this.mode() === 'room') await stage.setMode('room', realMeters(product));
     await stage.show(product.model, productLook(product, choices), hotspots);
     this.loaded.set(true);
+  }
+
+  async setMode(mode: StageMode): Promise<void> {
+    this.mode.set(mode);
+    const stage = await this.boot();
+    await stage?.setMode(mode, this.product ? realMeters(this.product) : 1);
+  }
+
+  setDimensions(size: [number, number, number] | null): void {
+    this.stage?.setDimensions(size);
+  }
+
+  dimensionPoints(): (ScreenPoint & { text: string })[] {
+    return this.stage?.dimensionPoints() ?? [];
+  }
+
+  lookShot(
+    key: string,
+    items: { product: Product; at: [number, number]; turn: number; choices: Record<string, string> }[],
+    width: number,
+    height: number,
+  ): void {
+    if (key in this.looks()) return;
+    this.looks.update((all) => ({ ...all, [key]: null }));
+    this.snapshotQueue = this.snapshotQueue.then(async () => {
+      const stage = await this.boot();
+      if (!stage) return;
+      const shot = await stage.snapshotLook(
+        items.map((item) => ({
+          url: item.product.model,
+          look: productLook(item.product, item.choices),
+          at: item.at,
+          turn: item.turn,
+          meters: realMeters(item.product),
+        })),
+        width,
+        height,
+      );
+      this.looks.update((all) => ({ ...all, [key]: shot }));
+    });
   }
 
   setLook(look: ProductLook): void {

@@ -24,6 +24,35 @@
     }
   }
 }
+@for (label of labels(); track $index) {
+  @if (label.visible) {
+    <span class="stage__size" [style.left.px]="label.x" [style.top.px]="label.y">{{ label.text }}</span>
+  }
+}
+<div class="stage__tools">
+  <tx-select-button
+    size="small"
+    ariaLabel="Where to see it"
+    [options]="modes"
+    [allowEmpty]="false"
+    [ngModel]="stageService.mode()"
+    (ngModelChange)="setMode($event)"
+  />
+  @if (size()) {
+    <button
+      txButton
+      size="small"
+      rounded
+      [outlined]="!measuring()"
+      severity="secondary"
+      icon="ruler"
+      [attr.aria-pressed]="measuring()"
+      (click)="measure(!measuring())"
+    >
+      Size
+    </button>
+  }
+</div>
 @if (interactive() && !hinted()) {
   <p class="stage__hint">
     {{ touch() ? 'Drag to turn · pinch to zoom · tap the dots' : 'Drag to turn · scroll to zoom · click the dots' }}

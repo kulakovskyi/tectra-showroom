@@ -4,7 +4,10 @@
     "tagline": "Objects for slow living",
     "monogram": "H",
     "primary": "amber",
-    "backdrop": ["#f4efe8", "#ddd3c6"],
+    "backdrop": [
+      "#f4efe8",
+      "#ddd3c6"
+    ],
     "podium": "#efe7dd",
     "footer": "Halden is a demo store of the Showroom template. Products, prices and people are made up; the 3D models are from Poly Haven (CC0).",
     "surface": "stone"
@@ -12,7 +15,9 @@
   "currency": "EUR",
   "locale": "en-IE",
   "checkout": {
-    "channels": ["email"],
+    "channels": [
+      "email"
+    ],
     "email": "orders@example.com",
     "note": "No payment here: your order goes to the studio, and they reply within a day with payment and delivery details.",
     "deliveries": [
@@ -46,7 +51,14 @@
         "type": "featured",
         "title": "The collection",
         "text": "Every piece is shown in 3D, in the colour you pick.",
-        "products": ["lounge-chair", "arm-chair", "vase", "side-table", "pendant-lamp", "pillows"]
+        "products": [
+          "lounge-chair",
+          "arm-chair",
+          "vase",
+          "side-table",
+          "pendant-lamp",
+          "pillows"
+        ]
       },
       {
         "type": "features",
@@ -70,6 +82,57 @@
             "icon": "leaf",
             "title": "Small workshops",
             "text": "Made in batches by people whose names we know."
+          }
+        ]
+      },
+      {
+        "type": "look",
+        "eyebrow": "Shop the look",
+        "title": "One room, all Halden",
+        "text": "Tap a dot to see what it is. Every piece is in the shop, in the colour you see here.",
+        "items": [
+          {
+            "product": "sofa",
+            "at": [
+              0,
+              -0.75
+            ],
+            "turn": 0
+          },
+          {
+            "product": "coffee-table",
+            "at": [
+              0,
+              0.35
+            ],
+            "turn": 0
+          },
+          {
+            "product": "lounge-chair",
+            "at": [
+              1.6,
+              0.35
+            ],
+            "turn": -55
+          },
+          {
+            "product": "side-table",
+            "at": [
+              -1.35,
+              -0.7
+            ],
+            "turn": 0
+          },
+          {
+            "product": "ottoman",
+            "at": [
+              -1.15,
+              0.75
+            ],
+            "turn": 15,
+            "choices": {
+              "leather": "cognac"
+            }
           }
         ]
       },
@@ -147,7 +210,7 @@
         "label": "Shop the collection",
         "url": "/shop",
         "icon": "shopping-bag",
-        "note": "10 pieces in 3D"
+        "note": "18 pieces in 3D"
       },
       {
         "label": "New: the Ostra Lounge Chair",
@@ -170,7 +233,11 @@
         "icon": "envelope"
       }
     ],
-    "featured": ["lounge-chair", "vase", "pillows"]
+    "featured": [
+      "lounge-chair",
+      "vase",
+      "pillows"
+    ]
   },
   "products": [
     {
@@ -187,17 +254,29 @@
       "reviews": 124,
       "hotspots": [
         {
-          "at": [0.5, 0.62, 0.78],
+          "at": [
+            0.5,
+            0.62,
+            0.78
+          ],
           "title": "Aniline leather",
           "text": "Full-grain, vegetable-tanned and left open-pored, so it darkens beautifully over the years."
         },
         {
-          "at": [0.08, 0.5, 0.5],
+          "at": [
+            0.08,
+            0.5,
+            0.5
+          ],
           "title": "Moulded walnut shell",
           "text": "Seven layers of walnut veneer, pressed and shaped by hand."
         },
         {
-          "at": [0.5, 0.06, 0.92],
+          "at": [
+            0.5,
+            0.06,
+            0.92
+          ],
           "title": "Swivel base",
           "text": "Powder-coated steel on a silent bearing; turns a full circle."
         }
@@ -221,9 +300,18 @@
                 "*": {
                   "saturation": 0.75,
                   "value": 0.48,
-                  "range": [0.45, 0.58],
-                  "below": [0.15, 0.2],
-                  "saturationBelow": [0.76, 0.81]
+                  "range": [
+                    0.45,
+                    0.58
+                  ],
+                  "below": [
+                    0.15,
+                    0.2
+                  ],
+                  "saturationBelow": [
+                    0.76,
+                    0.81
+                  ]
                 }
               }
             },
@@ -237,9 +325,18 @@
                   "hue": 0.17,
                   "saturation": 0.42,
                   "value": 0.95,
-                  "range": [0.45, 0.58],
-                  "below": [0.15, 0.2],
-                  "saturationBelow": [0.76, 0.81]
+                  "range": [
+                    0.45,
+                    0.58
+                  ],
+                  "below": [
+                    0.15,
+                    0.2
+                  ],
+                  "saturationBelow": [
+                    0.76,
+                    0.81
+                  ]
                 }
               }
             },
@@ -253,9 +350,18 @@
                   "hue": -0.05,
                   "saturation": 1.15,
                   "value": 0.7,
-                  "range": [0.45, 0.58],
-                  "below": [0.15, 0.2],
-                  "saturationBelow": [0.76, 0.81]
+                  "range": [
+                    0.45,
+                    0.58
+                  ],
+                  "below": [
+                    0.15,
+                    0.2
+                  ],
+                  "saturationBelow": [
+                    0.76,
+                    0.81
+                  ]
                 }
               }
             },
@@ -269,9 +375,18 @@
                   "hue": 0.02,
                   "saturation": 0.55,
                   "value": 1.6,
-                  "range": [0.45, 0.58],
-                  "below": [0.15, 0.2],
-                  "saturationBelow": [0.76, 0.81]
+                  "range": [
+                    0.45,
+                    0.58
+                  ],
+                  "below": [
+                    0.15,
+                    0.2
+                  ],
+                  "saturationBelow": [
+                    0.76,
+                    0.81
+                  ]
                 }
               }
             }
@@ -318,6 +433,11 @@
           "title": "Delivery",
           "text": "Made to order in 3–4 weeks; free white-glove delivery in the EU."
         }
+      ],
+      "size": [
+        82,
+        86,
+        98
       ]
     },
     {
@@ -332,12 +452,20 @@
       "reviews": 58,
       "hotspots": [
         {
-          "at": [0.5, 0.55, 0.85],
+          "at": [
+            0.5,
+            0.55,
+            0.85
+          ],
           "title": "Loose cushions",
           "text": "Zipped covers over feather-wrapped foam; turn them to wear evenly."
         },
         {
-          "at": [0.06, 0.45, 0.4],
+          "at": [
+            0.06,
+            0.45,
+            0.4
+          ],
           "title": "Solid oak frame",
           "text": "Mortise-and-tenon joints, oiled by hand."
         }
@@ -399,7 +527,10 @@
                 "modern_arm_chair_01_legs": {
                   "saturation": 1.1,
                   "value": 0.5,
-                  "range": [0.1, 0.3]
+                  "range": [
+                    0.1,
+                    0.3
+                  ]
                 }
               }
             },
@@ -412,7 +543,10 @@
                 "modern_arm_chair_01_legs": {
                   "saturation": 0.2,
                   "value": 0.22,
-                  "range": [0.1, 0.3]
+                  "range": [
+                    0.1,
+                    0.3
+                  ]
                 }
               }
             }
@@ -432,6 +566,11 @@
           "title": "Delivery",
           "text": "In stock; ships in 3–5 days."
         }
+      ],
+      "size": [
+        66,
+        74,
+        82
       ]
     },
     {
@@ -447,7 +586,11 @@
       "reviews": 31,
       "hotspots": [
         {
-          "at": [0.5, 0.78, 0.55],
+          "at": [
+            0.5,
+            0.78,
+            0.55
+          ],
           "title": "Hand tufting",
           "text": "Each button is tied by hand; 64 of them on the back alone."
         }
@@ -501,6 +644,11 @@
           "title": "Delivery",
           "text": "Made to order in 6–8 weeks."
         }
+      ],
+      "size": [
+        182,
+        88,
+        76
       ]
     },
     {
@@ -556,6 +704,11 @@
           "title": "Dimensions",
           "text": "W 70 × D 55 × H 44 cm"
         }
+      ],
+      "size": [
+        70,
+        55,
+        44
       ]
     },
     {
@@ -623,6 +776,11 @@
           "title": "Dimensions",
           "text": "W 50 × D 50 × H 55 cm"
         }
+      ],
+      "size": [
+        50,
+        50,
+        55
       ]
     },
     {
@@ -640,6 +798,11 @@
           "title": "Dimensions",
           "text": "W 120 × D 60 × H 38 cm"
         }
+      ],
+      "size": [
+        120,
+        60,
+        38
       ]
     },
     {
@@ -655,7 +818,11 @@
       "reviews": 203,
       "hotspots": [
         {
-          "at": [0.5, 0.92, 0.5],
+          "at": [
+            0.5,
+            0.97,
+            0.75
+          ],
           "title": "Pinched lip",
           "text": "Shaped with two fingers while the clay is still turning."
         }
@@ -740,6 +907,11 @@
           "title": "Care",
           "text": "Hand wash; dishwasher safe but the glaze stays brighter by hand."
         }
+      ],
+      "size": [
+        16,
+        16,
+        28
       ]
     },
     {
@@ -775,6 +947,11 @@
           "title": "Bulb",
           "text": "E27, LED up to 8 W (not included)."
         }
+      ],
+      "size": [
+        30,
+        30,
+        40
       ]
     },
     {
@@ -792,6 +969,11 @@
           "title": "Care",
           "text": "Bright light, no direct midday sun; let the soil dry out between waterings."
         }
+      ],
+      "size": [
+        14,
+        14,
+        22
       ]
     },
     {
@@ -822,7 +1004,10 @@
               "look": {
                 "*": {
                   "hue": 0.55,
-                  "range": [0.1, 0.3]
+                  "range": [
+                    0.1,
+                    0.3
+                  ]
                 }
               }
             },
@@ -834,7 +1019,10 @@
                 "*": {
                   "hue": 0.2,
                   "saturation": 0.8,
-                  "range": [0.1, 0.3]
+                  "range": [
+                    0.1,
+                    0.3
+                  ]
                 }
               }
             },
@@ -846,7 +1034,10 @@
                 "*": {
                   "hue": 0.85,
                   "saturation": 0.8,
-                  "range": [0.1, 0.3]
+                  "range": [
+                    0.1,
+                    0.3
+                  ]
                 }
               }
             }
@@ -857,6 +1048,613 @@
         {
           "title": "Size",
           "text": "45 × 45 cm each; covers are washable at 30°."
+        }
+      ],
+      "size": [
+        45,
+        45,
+        15
+      ]
+    },
+    {
+      "id": "rocking-chair",
+      "name": "Bryn Rocking Chair",
+      "category": "Seating",
+      "price": 690,
+      "model": "models/rocking-chair.glb",
+      "short": "Steam-bent rockers, a spindle back, solid walnut.",
+      "description": "A slow, even rock on steam-bent runners. The spindle back is turned on a lathe and the seat is carved from a single board.",
+      "badge": "Heirloom",
+      "rating": 4.8,
+      "reviews": 46,
+      "size": [
+        62,
+        92,
+        108
+      ],
+      "hotspots": [
+        {
+          "at": [
+            0.5,
+            0.05,
+            0.9
+          ],
+          "title": "Steam-bent runners",
+          "text": "Bent over a form while the wood is hot, so the grain follows the curve."
+        },
+        {
+          "at": [
+            0.5,
+            0.8,
+            0.15
+          ],
+          "title": "Turned spindles",
+          "text": "Eleven spindles, each turned by hand on the lathe."
+        }
+      ],
+      "options": [
+        {
+          "id": "finish",
+          "label": "Finish",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "natural",
+              "label": "Walnut",
+              "color": "#5a3520"
+            },
+            {
+              "id": "honey",
+              "label": "Honey",
+              "color": "#b9824a",
+              "price": 40,
+              "look": {
+                "*": {
+                  "saturation": 1.05,
+                  "value": 2.2,
+                  "range": [
+                    0.3,
+                    0.5
+                  ]
+                }
+              }
+            },
+            {
+              "id": "black",
+              "label": "Ebonised",
+              "color": "#221f1d",
+              "price": 40,
+              "look": {
+                "*": {
+                  "saturation": 0.25,
+                  "value": 0.45,
+                  "range": [
+                    0.3,
+                    0.5
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 62 × D 92 × H 108 cm · seat height 42 cm"
+        },
+        {
+          "title": "Materials",
+          "text": "Solid walnut, hard-wax oil."
+        }
+      ]
+    },
+    {
+      "id": "dining-chair",
+      "name": "Vale Dining Chair",
+      "category": "Seating",
+      "price": 420,
+      "model": "models/dining-chair.glb",
+      "short": "A tall buttoned back in soft leather, black oak legs.",
+      "description": "An upholstered dining chair that is as comfortable at the end of a long dinner as at the start of it.",
+      "rating": 4.6,
+      "reviews": 88,
+      "size": [
+        48,
+        60,
+        104
+      ],
+      "hotspots": [
+        {
+          "at": [
+            0.5,
+            0.78,
+            0.2
+          ],
+          "title": "Quilted back",
+          "text": "Stitched channels keep the padding in place for years."
+        }
+      ],
+      "options": [
+        {
+          "id": "leather",
+          "label": "Leather",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "chocolate",
+              "label": "Chocolate",
+              "color": "#4a3426"
+            },
+            {
+              "id": "cognac",
+              "label": "Cognac",
+              "color": "#9a5a34",
+              "price": 20,
+              "look": {
+                "*": {
+                  "tint": "#b06838",
+                  "tintAmount": 0.85,
+                  "gain": 12
+                }
+              }
+            },
+            {
+              "id": "sand",
+              "label": "Sand",
+              "color": "#c7ab88",
+              "price": 20,
+              "look": {
+                "*": {
+                  "tint": "#d8bd98",
+                  "tintAmount": 0.85,
+                  "gain": 13
+                }
+              }
+            },
+            {
+              "id": "oxblood",
+              "label": "Oxblood",
+              "color": "#6b2423",
+              "price": 30,
+              "look": {
+                "*": {
+                  "tint": "#8a2c2a",
+                  "tintAmount": 0.85,
+                  "gain": 12
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "set",
+          "label": "Quantity pack",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "one",
+              "label": "Single"
+            },
+            {
+              "id": "pair",
+              "label": "Pair",
+              "price": 380
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 48 × D 60 × H 104 cm · seat height 47 cm"
+        }
+      ]
+    },
+    {
+      "id": "salon-chair",
+      "name": "Odile Salon Chair",
+      "category": "Seating",
+      "price": 980,
+      "model": "models/salon-chair.glb",
+      "short": "A carved walnut frame and a velvet seat in your colour.",
+      "description": "A small armchair with a hand-carved frame and a seat in cotton velvet. Pick the velvet and the frame stays dark and glossy.",
+      "rating": 4.7,
+      "reviews": 22,
+      "size": [
+        64,
+        62,
+        104
+      ],
+      "hotspots": [
+        {
+          "at": [
+            0.5,
+            0.92,
+            0.4
+          ],
+          "title": "Hand carving",
+          "text": "The crest rail is carved by one carver over two days."
+        },
+        {
+          "at": [
+            0.5,
+            0.42,
+            0.85
+          ],
+          "title": "Cotton velvet",
+          "text": "A dense, soft pile that catches the light as you move."
+        }
+      ],
+      "options": [
+        {
+          "id": "velvet",
+          "label": "Velvet",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "sage",
+              "label": "Sage",
+              "color": "#61756b"
+            },
+            {
+              "id": "rose",
+              "label": "Dusty rose",
+              "color": "#a66d73",
+              "price": 40,
+              "look": {
+                "*": {
+                  "hue": 0.72,
+                  "saturation": 1.6,
+                  "value": 1.5,
+                  "range": [
+                    0.1,
+                    0.16
+                  ],
+                  "saturationBelow": [
+                    0.38,
+                    0.47
+                  ]
+                }
+              }
+            },
+            {
+              "id": "mustard",
+              "label": "Mustard",
+              "color": "#b48a2c",
+              "price": 40,
+              "look": {
+                "*": {
+                  "hue": -0.14,
+                  "saturation": 2.6,
+                  "value": 1.7,
+                  "range": [
+                    0.1,
+                    0.16
+                  ],
+                  "saturationBelow": [
+                    0.38,
+                    0.47
+                  ]
+                }
+              }
+            },
+            {
+              "id": "navy",
+              "label": "Navy",
+              "color": "#2f3f63",
+              "price": 40,
+              "look": {
+                "*": {
+                  "hue": 0.36,
+                  "saturation": 2.2,
+                  "value": 0.9,
+                  "range": [
+                    0.1,
+                    0.16
+                  ],
+                  "saturationBelow": [
+                    0.38,
+                    0.47
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 64 × D 62 × H 104 cm"
+        }
+      ]
+    },
+    {
+      "id": "round-table",
+      "name": "Ronde Pedestal Table",
+      "category": "Tables",
+      "price": 1150,
+      "model": "models/round-table.glb",
+      "short": "A turned pedestal on four carved feet, seats four.",
+      "description": "A round dining table on a single turned column, so nobody ever sits astride a leg.",
+      "rating": 4.7,
+      "reviews": 34,
+      "size": [
+        110,
+        110,
+        76
+      ],
+      "options": [
+        {
+          "id": "finish",
+          "label": "Finish",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "natural",
+              "label": "Mahogany",
+              "color": "#4a2418"
+            },
+            {
+              "id": "honey",
+              "label": "Honey",
+              "color": "#b9824a",
+              "price": 40,
+              "look": {
+                "*": {
+                  "saturation": 1.05,
+                  "value": 2.2,
+                  "range": [
+                    0.3,
+                    0.5
+                  ]
+                }
+              }
+            },
+            {
+              "id": "black",
+              "label": "Ebonised",
+              "color": "#221f1d",
+              "price": 40,
+              "look": {
+                "*": {
+                  "saturation": 0.25,
+                  "value": 0.45,
+                  "range": [
+                    0.3,
+                    0.5
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "diameter",
+          "label": "Diameter",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "110",
+              "label": "110 cm"
+            },
+            {
+              "id": "130",
+              "label": "130 cm",
+              "price": 220
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "Ø 110 × H 76 cm"
+        }
+      ]
+    },
+    {
+      "id": "brass-vase",
+      "name": "Aurum Vase",
+      "category": "Objects",
+      "price": 120,
+      "model": "models/brass-vase.glb",
+      "short": "Spun brass with a hand-chased band.",
+      "description": "Spun from a single sheet of brass and chased by hand around the middle; it darkens slowly unless you polish it.",
+      "rating": 4.8,
+      "reviews": 61,
+      "size": [
+        16,
+        16,
+        38
+      ],
+      "options": [
+        {
+          "id": "metal",
+          "label": "Metal",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "brass",
+              "label": "Brass",
+              "color": "#c09a4a"
+            },
+            {
+              "id": "nickel",
+              "label": "Nickel",
+              "color": "#b9bcbf",
+              "price": 20,
+              "look": {
+                "*": {
+                  "saturation": 0.08,
+                  "value": 1.15
+                }
+              }
+            },
+            {
+              "id": "bronze",
+              "label": "Bronze",
+              "color": "#7a5230",
+              "price": 20,
+              "look": {
+                "*": {
+                  "hue": -0.02,
+                  "saturation": 1.1,
+                  "value": 0.55
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Care",
+          "text": "Wipe dry; polish with a soft cloth when you want the shine back."
+        }
+      ]
+    },
+    {
+      "id": "tall-vase",
+      "name": "Stele Vase",
+      "category": "Objects",
+      "price": 72,
+      "model": "models/tall-vase.glb",
+      "short": "A tall square vase with a matte glaze.",
+      "description": "Slab-built, tall and quiet: made for a single branch.",
+      "rating": 4.6,
+      "reviews": 40,
+      "size": [
+        12,
+        12,
+        40
+      ],
+      "options": [
+        {
+          "id": "glaze",
+          "label": "Glaze",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "bone",
+              "label": "Bone",
+              "color": "#e8e2d6"
+            },
+            {
+              "id": "charcoal",
+              "label": "Charcoal",
+              "color": "#3a3a3a",
+              "look": {
+                "*": {
+                  "tint": "#4a4a4a",
+                  "tintAmount": 0.9
+                }
+              }
+            },
+            {
+              "id": "clay",
+              "label": "Clay",
+              "color": "#b9694a",
+              "look": {
+                "*": {
+                  "tint": "#b9694a",
+                  "tintAmount": 0.85
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Size",
+          "text": "12 × 12 × 40 cm"
+        }
+      ]
+    },
+    {
+      "id": "oil-lamp",
+      "name": "Lumen Oil Lamp",
+      "category": "Lighting",
+      "price": 160,
+      "model": "models/oil-lamp.glb",
+      "short": "A hand-painted porcelain font on a brass base.",
+      "description": "A working oil lamp with a hand-painted porcelain font, a brass burner and a tall glass chimney — or fit the electric insert.",
+      "rating": 4.5,
+      "reviews": 27,
+      "size": [
+        14,
+        14,
+        52
+      ],
+      "hotspots": [
+        {
+          "at": [
+            0.5,
+            0.32,
+            0.95
+          ],
+          "title": "Hand-painted font",
+          "text": "Roses painted under the glaze, so they never wear off."
+        }
+      ],
+      "options": [
+        {
+          "id": "burner",
+          "label": "Burner",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "oil",
+              "label": "Oil"
+            },
+            {
+              "id": "electric",
+              "label": "Electric insert",
+              "price": 35
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Height",
+          "text": "52 cm with the chimney"
+        }
+      ]
+    },
+    {
+      "id": "mantel-clock",
+      "name": "Hearth Mantel Clock",
+      "category": "Objects",
+      "price": 240,
+      "model": "models/mantel-clock.glb",
+      "short": "A walnut case, a silent movement, a soft tick if you want it.",
+      "description": "A classic mantel clock in a walnut case with a brass bezel. The quartz movement is silent; switch on the soft tick on quiet evenings.",
+      "badge": "New",
+      "rating": 4.7,
+      "reviews": 19,
+      "size": [
+        44,
+        13,
+        23
+      ],
+      "hotspots": [
+        {
+          "at": [
+            0.5,
+            0.55,
+            0.98
+          ],
+          "title": "Brass bezel",
+          "text": "Spun brass around a hand-printed dial."
+        }
+      ],
+      "details": [
+        {
+          "title": "Movement",
+          "text": "Silent quartz, one AA battery, optional tick."
         }
       ]
     }

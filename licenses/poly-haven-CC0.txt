@@ -1,4 +1,4 @@
-3D models and the studio HDRI used by the Showroom demo store come from Poly Haven
+3D models, HDRIs and textures used by the Showroom demo store come from Poly Haven
 (https://polyhaven.com) and are dedicated to the public domain under CC0 1.0:
 https://creativecommons.org/publicdomain/zero/1.0/
 
@@ -13,7 +13,20 @@ apps/showroom/public/models/pendant-lamp.glb  — Modern Ceiling Lamp 01    http
 apps/showroom/public/models/succulent.glb     — Potted Plant 04           https://polyhaven.com/a/potted_plant_04
 apps/showroom/public/models/pillows.glb       — Throw Pillows 01          https://polyhaven.com/a/throw_pillows_01
 apps/showroom/public/env/studio.hdr           — Studio Small 08 (HDRI)    https://polyhaven.com/a/studio_small_08
+apps/showroom/public/models/rocking-chair.glb — Rocking Chair 01          https://polyhaven.com/a/Rockingchair_01
+apps/showroom/public/models/dining-chair.glb  — Dining Chair 02           https://polyhaven.com/a/dining_chair_02
+apps/showroom/public/models/salon-chair.glb   — Green Chair 01            https://polyhaven.com/a/GreenChair_01
+apps/showroom/public/models/round-table.glb   — Round Wooden Table 01     https://polyhaven.com/a/round_wooden_table_01
+apps/showroom/public/models/brass-vase.glb    — Brass Vase 01             https://polyhaven.com/a/brass_vase_01
+apps/showroom/public/models/tall-vase.glb     — Ceramic Vase 03           https://polyhaven.com/a/ceramic_vase_03
+apps/showroom/public/models/oil-lamp.glb      — Vintage Oil Lamp          https://polyhaven.com/a/vintage_oil_lamp
+apps/showroom/public/models/mantel-clock.glb  — Mantel Clock 01           https://polyhaven.com/a/mantel_clock_01
+apps/showroom/public/models/decor-plant.glb   — Potted Plant 02           https://polyhaven.com/a/potted_plant_02
+apps/showroom/public/models/decor-painting.glb — Fancy Picture Frame 01   https://polyhaven.com/a/fancy_picture_frame_01
+apps/showroom/public/env/room.hdr             — Lebombo (HDRI)            https://polyhaven.com/a/lebombo
+apps/showroom/public/textures/floor-*.webp    — Herringbone Parquet       https://polyhaven.com/a/herringbone_parquet
+apps/showroom/public/textures/wall-*.webp     — Beige Wall 001            https://polyhaven.com/a/beige_wall_001
 
 No attribution is required; it is given anyway, with thanks to Poly Haven and its artists.
-Changes: the models were re-encoded with glTF-Transform (meshopt, WebP textures at 1K) and are
+Changes: the models were re-encoded with glTF-Transform (meshopt, WebP textures at 1K; floor and wall textures converted to WebP) and are
 recoloured at run time by the store's colour options.

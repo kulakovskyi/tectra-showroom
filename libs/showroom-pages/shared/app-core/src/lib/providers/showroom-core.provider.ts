@@ -11,6 +11,7 @@ import { provideStore, STORE_CONFIG } from '@showroom-pages/shared/store';
 import { provideTectra } from '@tectra-ng/core/config';
 import { provideTxIcons, TX_ICONS } from '@tectra-ng/icons';
 import { brandPreset } from '../functions/brand-preset.function';
+import { markStageSwap } from '../functions/stage-transition.function';
 import { StoreTitleStrategy } from '../services/store-title.strategy';
 import { ShowroomCoreConfig } from '../types/app-core.interface';
 
@@ -22,7 +23,7 @@ export function provideShowroomCore(config: ShowroomCoreConfig): EnvironmentProv
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
       withRouterConfig({ paramsInheritanceStrategy: 'always' }),
-      withViewTransitions(),
+      withViewTransitions({ onViewTransitionCreated: markStageSwap }),
     ),
     provideTectra({ preset: brandPreset(config.store), mode: 'light', ripple: true }),
     provideTxIcons(TX_ICONS),
