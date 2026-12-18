@@ -16,5 +16,8 @@
 /env/*
   Cache-Control: public, max-age=604800
 
+/textures/*
+  Cache-Control: public, max-age=604800
+
 /content/*
   Cache-Control: no-cache
