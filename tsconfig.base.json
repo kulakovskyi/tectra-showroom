@@ -1,0 +1,62 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "module": "preserve",
+    "emitDecoratorMetadata": false,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "lib": [
+      "es2022",
+      "dom",
+      "dom.iterable"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": true,
+    "isolatedModules": true,
+    "paths": {
+      "@showroom-engine/core": [
+        "./libs/showroom-engine/core/src/index.ts"
+      ],
+      "@showroom-engine/stage": [
+        "./libs/showroom-engine/stage/src/index.ts"
+      ],
+      "@showroom-pages/cart": [
+        "./libs/showroom-pages/features/cart/src/index.ts"
+      ],
+      "@showroom-pages/home": [
+        "./libs/showroom-pages/features/home/src/index.ts"
+      ],
+      "@showroom-pages/links": [
+        "./libs/showroom-pages/features/links/src/index.ts"
+      ],
+      "@showroom-pages/product": [
+        "./libs/showroom-pages/features/product/src/index.ts"
+      ],
+      "@showroom-pages/shared/app-core": [
+        "./libs/showroom-pages/shared/app-core/src/index.ts"
+      ],
+      "@showroom-pages/shared/store": [
+        "./libs/showroom-pages/shared/store/src/index.ts"
+      ],
+      "@showroom-pages/shared/ui": [
+        "./libs/showroom-pages/shared/ui/src/index.ts"
+      ],
+      "@showroom-pages/shell": [
+        "./libs/showroom-pages/shell/src/index.ts"
+      ],
+      "@showroom-pages/shop": [
+        "./libs/showroom-pages/features/shop/src/index.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

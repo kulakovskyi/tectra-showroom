@@ -1,0 +1,19 @@
+3D models and the studio HDRI used by the Showroom demo store come from Poly Haven
+(https://polyhaven.com) and are dedicated to the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+apps/showroom/public/models/lounge-chair.glb  — Mid Century Lounge Chair  https://polyhaven.com/a/mid_century_lounge_chair
+apps/showroom/public/models/arm-chair.glb     — Modern Arm Chair 01       https://polyhaven.com/a/modern_arm_chair_01
+apps/showroom/public/models/sofa.glb          — Sofa 02                   https://polyhaven.com/a/sofa_02
+apps/showroom/public/models/ottoman.glb       — Ottoman 01                https://polyhaven.com/a/Ottoman_01
+apps/showroom/public/models/side-table.glb    — Side Table 01             https://polyhaven.com/a/side_table_01
+apps/showroom/public/models/coffee-table.glb  — Modern Coffee Table 01    https://polyhaven.com/a/modern_coffee_table_01
+apps/showroom/public/models/vase.glb          — Ceramic Vase 01           https://polyhaven.com/a/ceramic_vase_01
+apps/showroom/public/models/pendant-lamp.glb  — Modern Ceiling Lamp 01    https://polyhaven.com/a/modern_ceiling_lamp_01
+apps/showroom/public/models/succulent.glb     — Potted Plant 04           https://polyhaven.com/a/potted_plant_04
+apps/showroom/public/models/pillows.glb       — Throw Pillows 01          https://polyhaven.com/a/throw_pillows_01
+apps/showroom/public/env/studio.hdr           — Studio Small 08 (HDRI)    https://polyhaven.com/a/studio_small_08
+
+No attribution is required; it is given anyway, with thanks to Poly Haven and its artists.
+Changes: the models were re-encoded with glTF-Transform (meshopt, WebP textures at 1K) and are
+recoloured at run time by the store's colour options.

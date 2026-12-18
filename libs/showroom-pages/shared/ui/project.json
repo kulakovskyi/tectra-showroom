@@ -1,0 +1,12 @@
+{
+  "name": "showroom-pages-shared-ui",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/showroom-pages/shared/ui/src",
+  "prefix": "shw",
+  "projectType": "library",
+  "tags": [
+    "type:shared",
+    "scope:showroom"
+  ],
+  "targets": {}
+}

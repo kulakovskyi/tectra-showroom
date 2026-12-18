@@ -1,0 +1,59 @@
+<tx-drawer [(visible)]="cartService.open" header="Your cart" position="right" size="medium">
+  @if (rows().length === 0) {
+    <div class="cart__empty">
+      <span class="cart__empty-icon"><tx-icon name="shopping-bag" /></span>
+      <p>Your cart is empty.</p>
+      <button txButton rounded (click)="browse()">Browse the collection</button>
+    </div>
+  } @else {
+    <ul class="cart__lines">
+      @for (row of rows(); track row.line.key) {
+        <li class="cart__line">
+          <div class="cart__thumb">
+            @if (image(row.line)) {
+              <img [src]="image(row.line)" [alt]="row.product.name" width="96" height="96" />
+            }
+          </div>
+          <div class="cart__info">
+            <strong>{{ row.product.name }}</strong>
+            @if (row.label) {
+              <span class="cart__choices">{{ row.label }}</span>
+            }
+            <div class="cart__controls">
+              <tx-input-number
+                class="cart__quantity"
+                size="small"
+                showButtons
+                [min]="0"
+                [max]="20"
+                [ariaLabel]="'Quantity of ' + row.product.name"
+                [ngModel]="row.line.quantity"
+                (ngModelChange)="setQuantity(row.line, $event)"
+              />
+              <tx-amount [amount]="row.price * row.line.quantity" [currency]="currency()" format="1.0-0" strong />
+            </div>
+          </div>
+          <button
+            txButton
+            text
+            rounded
+            size="small"
+            icon="trash"
+            [attr.aria-label]="'Remove ' + row.product.name"
+            (click)="cartService.remove(row.line.key)"
+          ></button>
+        </li>
+      }
+    </ul>
+  }
+  @if (rows().length) {
+    <div txDrawerFooter class="cart__footer">
+      <div class="cart__total">
+        <span>Subtotal</span>
+        <tx-amount [amount]="cartService.subtotal()" [currency]="currency()" format="1.0-0" strong />
+      </div>
+      <p class="cart__hint">Delivery is chosen at checkout.</p>
+      <button txButton size="large" fluid rounded icon="arrow-right" (click)="checkout()">Checkout</button>
+    </div>
+  }
+</tx-drawer>

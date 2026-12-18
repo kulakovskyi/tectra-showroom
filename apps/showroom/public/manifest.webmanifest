@@ -1,0 +1,10 @@
+{
+  "name": "Showroom — a 3D storefront",
+  "short_name": "Showroom",
+  "description": "A 3D storefront: turn every product, recolour it live, add it to the cart.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4ee",
+  "theme_color": "#f8f4ee",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

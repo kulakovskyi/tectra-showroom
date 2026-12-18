@@ -1,0 +1,16 @@
+name: Idea
+description: A new block, option type, checkout channel or anything else for the storefront template.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the template should do and which store would use it.
+    validations:
+      required: true
+  - type: textarea
+    id: kit
+    attributes:
+      label: Which part of tectra does it show off?
+      description: Optional — districts work best when they demonstrate a package or component.

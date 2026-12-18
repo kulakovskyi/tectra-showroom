@@ -1,0 +1,18 @@
+<a class="header__brand" routerLink="/" [attr.aria-label]="(brand()?.name ?? 'Home') + ', home'">
+  <span class="header__monogram" aria-hidden="true">{{ brand()?.monogram }}</span>
+  <span class="header__name">{{ brand()?.name }}</span>
+</a>
+<nav class="header__nav" aria-label="Main">
+  <a routerLink="/" routerLinkActive="header__link--active" [routerLinkActiveOptions]="{ exact: true }" class="header__link">Home</a>
+  <a routerLink="/shop" routerLinkActive="header__link--active" class="header__link">Shop</a>
+  <a routerLink="/links" routerLinkActive="header__link--active" class="header__link">Links</a>
+</nav>
+<tx-overlay-badge
+  [value]="cartService.count()"
+  [hidden]="cartService.count() === 0"
+  severity="primary"
+  shape="circle"
+  [ariaLabel]="cartService.count() + ' in the cart'"
+>
+  <button txButton text rounded size="large" icon="shopping-bag" aria-label="Open the cart" (click)="cartService.open.set(true)"></button>
+</tx-overlay-badge>

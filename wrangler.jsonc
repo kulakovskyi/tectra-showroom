@@ -1,0 +1,11 @@
+{
+  "name": "tectra-showroom",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist/apps/showroom/browser",
+    "not_found_handling": "single-page-application",
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "showroom.tectra-ng.com", "custom_domain": true }],
+}

@@ -1,0 +1,33 @@
+<div class="hero__stage" #host></div>
+@if (!stageService.loaded()) {
+  <div class="hero__loading"><tx-progress-spinner size="large" ariaLabel="Loading the 3D model" /></div>
+}
+@if (hero(); as hero) {
+  <div class="hero__copy">
+    <p class="hero__eyebrow">{{ hero.eyebrow }}</p>
+    <h1 class="hero__title">{{ hero.title }}</h1>
+    <p class="hero__text">{{ hero.text }}</p>
+    <div class="hero__actions">
+      <a txButton size="large" rounded routerLink="/shop" icon="arrow-right">{{ hero.cta }}</a>
+      @if (product(); as product) {
+        <a txButton size="large" rounded severity="secondary" outlined [routerLink]="['/p', product.id]"
+          >Configure the {{ product.name.split(' ')[0] }}</a
+        >
+      }
+    </div>
+  </div>
+  @if (swatch(); as option) {
+    <div class="hero__picker">
+      <span class="hero__picker-label"
+        >{{ option.label }} · <strong>{{ pickedLabel() }}</strong></span
+      >
+      <tx-color-swatches
+        [ariaLabel]="option.label"
+        [options]="swatchOptions()"
+        [ngModel]="choices()[option.id]"
+        (ngModelChange)="pick($event)"
+      />
+    </div>
+  }
+  <a class="hero__scroll" href="#collection" aria-label="Scroll to the collection"><span></span></a>
+}

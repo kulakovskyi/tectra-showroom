@@ -1,0 +1,16 @@
+<div class="footer__top">
+  <div>
+    <p class="footer__name">{{ brand()?.name }}</p>
+    <p class="footer__tagline">{{ brand()?.tagline }}</p>
+  </div>
+  <nav class="footer__nav" aria-label="Footer">
+    <a routerLink="/shop">Shop</a>
+    <a routerLink="/links">Links</a>
+    <a href="https://github.com/kulakovskyi/tectra-showroom" target="_blank" rel="noopener">Use this template</a>
+  </nav>
+</div>
+<p class="footer__note">{{ brand()?.footer }}</p>
+<p class="footer__made">
+  © {{ year }} {{ brand()?.name }} · Built with <a href="https://tectra-ng.com" target="_blank" rel="noopener">tectra</a>, Angular and
+  three.js
+</p>

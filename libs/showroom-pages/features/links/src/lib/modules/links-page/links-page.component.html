@@ -1,0 +1,44 @@
+@if (links(); as links) {
+  <main class="links">
+    <div class="links__stage" #host></div>
+    <span class="links__avatar" aria-hidden="true">{{ brand()?.monogram }}</span>
+    <h1 class="links__name">{{ links.name }}</h1>
+    <p class="links__bio">{{ links.bio }}</p>
+    <nav class="links__list" aria-label="Links">
+      @for (link of links.items; track link.label; let index = $index) {
+        @if (internal(link)) {
+          <a class="links__item" [routerLink]="link.url" [style.animation-delay.ms]="120 + index * 70">
+            @if (link.icon) {
+              <tx-icon [name]="link.icon" />
+            }
+            <span class="links__label">{{ link.label }}</span>
+            @if (link.note) {
+              <span class="links__note">{{ link.note }}</span>
+            }
+            <tx-icon class="links__arrow" name="arrow-right" />
+          </a>
+        } @else {
+          <a class="links__item" [href]="link.url" target="_blank" rel="noopener" [style.animation-delay.ms]="120 + index * 70">
+            @if (link.icon) {
+              <tx-icon [name]="link.icon" />
+            }
+            <span class="links__label">{{ link.label }}</span>
+            @if (link.note) {
+              <span class="links__note">{{ link.note }}</span>
+            }
+            <tx-icon class="links__arrow" name="external-link" />
+          </a>
+        }
+      }
+    </nav>
+    @if (featured().length) {
+      <h2 class="links__subtitle">Favourites</h2>
+      <div class="links__products">
+        @for (product of featured(); track track(product)) {
+          <shw-product-card [product]="product" compact />
+        }
+      </div>
+    }
+    <p class="links__foot">{{ origin }} · © {{ year }} {{ brand()?.name }}</p>
+  </main>
+}

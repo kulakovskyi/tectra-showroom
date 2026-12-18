@@ -1,0 +1,41 @@
+<a class="card" [routerLink]="['/p', product().id]" [attr.aria-label]="product().name">
+  <div class="card__image">
+    @if (image()) {
+      <img [src]="image()" [alt]="product().name" width="640" height="640" />
+    } @else {
+      <tx-skeleton class="card__skeleton" shape="rectangle" width="100%" height="100%" />
+    }
+    @if (product().badge) {
+      <tx-tag class="card__badge" [value]="product().badge" severity="contrast" rounded size="small" />
+    }
+  </div>
+  <div class="card__body">
+    <div class="card__row">
+      <h3 class="card__name">{{ product().name }}</h3>
+      <span class="card__price">
+        @if (product().compareAt) {
+          <s><tx-amount [amount]="product().compareAt" [currency]="currency()" format="1.0-0" /></s>
+        }
+        <tx-amount [amount]="product().price" [currency]="currency()" format="1.0-0" strong />
+      </span>
+    </div>
+    @if (!compact()) {
+      <p class="card__short">{{ product().short }}</p>
+    }
+    <div class="card__row card__row--meta">
+      @if (product().rating) {
+        <span class="card__rating">
+          <tx-rating [ngModel]="product().rating" readonly allowHalf size="small" [ariaLabel]="product().rating + ' out of 5'" />
+          <span>{{ product().reviews }}</span>
+        </span>
+      }
+      @if (swatches().length > 1) {
+        <span class="card__swatches" [attr.aria-label]="swatches().length + ' colours'">
+          @for (swatch of swatches().slice(0, 5); track swatch.id) {
+            <span class="card__swatch" [style.background]="swatch.color"></span>
+          }
+        </span>
+      }
+    </div>
+  </div>
+</a>

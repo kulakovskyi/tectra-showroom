@@ -1,0 +1,86 @@
+.checkout__form {
+  display: grid;
+  gap: 14px;
+}
+
+.checkout__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.checkout__deliveries {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.checkout__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.checkout__summary {
+  max-height: 240px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--shw-paper);
+  overflow: auto;
+}
+
+.checkout__summary pre {
+  margin: 0;
+  font: 400 13px/1.55 var(--shw-body);
+  white-space: pre-wrap;
+}
+
+.checkout__total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+.checkout__note {
+  margin: 8px 0 16px;
+  color: var(--shw-ink-soft);
+  font-size: 13px;
+}
+
+.checkout__channels {
+  display: grid;
+  gap: 10px;
+}
+
+.checkout__done {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--shw-paper);
+  font-size: 14px;
+}
+
+.checkout__done div {
+  display: grid;
+  gap: 2px;
+}
+
+@media (max-width: 560px) {
+  .checkout__row {
+    grid-template-columns: 1fr;
+  }
+}
+
+tx-field {
+  display: block;
+  width: 100%;
+}
+
+.checkout__form [txInput],
+[txTextarea] {
+  width: 100%;
+}

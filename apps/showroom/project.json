@@ -1,0 +1,88 @@
+{
+  "name": "showroom",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "shw",
+  "sourceRoot": "apps/showroom/src",
+  "tags": ["type:app", "scope:showroom"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/showroom",
+        "index": "apps/showroom/src/index.html",
+        "browser": "apps/showroom/src/main.ts",
+        "tsConfig": "apps/showroom/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/showroom/public"
+          },
+          {
+            "glob": "*.txt",
+            "input": "licenses",
+            "output": "licenses"
+          }
+        ],
+        "styles": [
+          "node_modules/@fontsource/fraunces/400.css",
+          "node_modules/@fontsource/fraunces/400-italic.css",
+          "node_modules/@fontsource/fraunces/500.css",
+          "node_modules/@fontsource/fraunces/600.css",
+          "node_modules/@fontsource-variable/inter/index.css",
+          "apps/showroom/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/showroom/src/environments/environment.ts",
+              "with": "apps/showroom/src/environments/environment.prod.ts"
+            }
+          ],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1.5mb",
+              "maximumError": "3mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "16kb",
+              "maximumError": "24kb"
+            }
+          ],
+          "outputHashing": "all",
+          "sourceMap": false
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "showroom:build:production"
+        },
+        "development": {
+          "buildTarget": "showroom:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4700,
+        "host": "127.0.0.1"
+      }
+    }
+  }
+}

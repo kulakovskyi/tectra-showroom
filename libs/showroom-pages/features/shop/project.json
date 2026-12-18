@@ -1,0 +1,12 @@
+{
+  "name": "showroom-pages-shop",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/showroom-pages/features/shop/src",
+  "prefix": "shw",
+  "projectType": "library",
+  "tags": [
+    "type:feature",
+    "scope:showroom"
+  ],
+  "targets": {}
+}

@@ -1,0 +1,121 @@
+@if (product(); as product) {
+  <section class="product">
+    <shw-product-stage class="product__stage" [hotspots]="product.hotspots ?? []" />
+    <div class="product__panel">
+      <nav class="product__crumbs" aria-label="Breadcrumb">
+        <a routerLink="/shop">Shop</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/shop" [queryParams]="{ category: product.category }">{{ product.category }}</a>
+      </nav>
+      @if (product.badge) {
+        <tx-tag [value]="product.badge" severity="contrast" rounded size="small" />
+      }
+      <h1 class="product__name">{{ product.name }}</h1>
+      @if (product.rating) {
+        <div class="product__rating">
+          <tx-rating [ngModel]="product.rating" readonly allowHalf size="small" [ariaLabel]="product.rating + ' out of 5'" />
+          <span>{{ product.rating }} · {{ product.reviews }} reviews</span>
+        </div>
+      }
+      <p class="product__short">{{ product.short }}</p>
+      <div class="product__price" aria-live="polite">
+        @if (product.compareAt && product.compareAt > price()) {
+          <s><tx-amount [amount]="product.compareAt" [currency]="currency()" format="1.0-0" /></s>
+        }
+        <tx-amount class="product__amount" [amount]="price()" [currency]="currency()" format="1.0-0" strong />
+      </div>
+
+      @for (option of product.options ?? []; track option.id) {
+        <div class="product__option">
+          <div class="product__option-head">
+            <span class="product__option-label">{{ option.label }}</span>
+            <span class="product__option-value">
+              {{ picked(option).label }}
+              @if (picked(option).price) {
+                <em>+{{ money(picked(option).price) }}</em>
+              }
+            </span>
+          </div>
+          @if (option.type === 'swatch') {
+            <tx-color-swatches
+              size="large"
+              [ariaLabel]="option.label"
+              [options]="swatchOptions(option)"
+              [ngModel]="choices()[option.id]"
+              (ngModelChange)="pick(option, $event)"
+            />
+          } @else {
+            <tx-select-button
+              [ariaLabel]="option.label"
+              [options]="choiceOptions(option)"
+              [allowEmpty]="false"
+              [ngModel]="choices()[option.id]"
+              (ngModelChange)="pick(option, $event)"
+            />
+          }
+        </div>
+      }
+
+      @if (product.extras?.length) {
+        <div class="product__option">
+          <span class="product__option-label">Add</span>
+          @for (extra of product.extras; track extra.id) {
+            <tx-checkbox
+              binary
+              tile
+              [label]="extra.label"
+              [description]="'+' + money(extra.price)"
+              [ngModel]="extras().includes(extra.id)"
+              (ngModelChange)="toggleExtra(extra.id, $event)"
+            />
+          }
+        </div>
+      }
+
+      <div class="product__buy">
+        <tx-input-number
+          class="product__quantity"
+          showButtons
+          [min]="1"
+          [max]="20"
+          ariaLabel="Quantity"
+          [ngModel]="quantity()"
+          (ngModelChange)="setQuantity($event)"
+        />
+        <button txButton size="large" class="product__add" icon="shopping-bag" (click)="addToCart()">
+          Add to cart · {{ money(total()) }}
+        </button>
+      </div>
+      <button txButton size="large" severity="secondary" outlined fluid (click)="addToCart(true)">Buy now</button>
+      <p class="product__note">Free delivery in the EU · 30 days to decide</p>
+
+      <p class="product__description">{{ product.description }}</p>
+      @if (product.details?.length) {
+        <tx-accordion [(value)]="openDetails" class="product__details">
+          @for (detail of product.details; track detail.title; let index = $index) {
+            <tx-accordion-panel [value]="'' + index">
+              <tx-accordion-header>{{ detail.title }}</tx-accordion-header>
+              <tx-accordion-content>{{ detail.text }}</tx-accordion-content>
+            </tx-accordion-panel>
+          }
+        </tx-accordion>
+      }
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="related">
+      <h2 class="related__title">You may also like</h2>
+      <div class="related__grid">
+        @for (item of related(); track trackProduct(item)) {
+          <shw-product-card [product]="item" compact />
+        }
+      </div>
+    </section>
+  }
+} @else if (storeService.config()) {
+  <section class="missing">
+    <h1>This piece is not in the collection</h1>
+    <button txButton (click)="back()">Back to the shop</button>
+  </section>
+}

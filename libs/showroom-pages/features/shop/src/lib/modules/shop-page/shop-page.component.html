@@ -1,0 +1,29 @@
+<header class="shop__head">
+  <p class="shop__eyebrow">{{ storeService.config()?.brand?.tagline }}</p>
+  <h1 class="shop__title">The collection</h1>
+  <p class="shop__text">Every piece is a real 3D model. Open one to turn it, zoom in and see it in the colour you choose.</p>
+</header>
+<div class="shop__bar">
+  <tx-select-button
+    ariaLabel="Category"
+    [options]="categories()"
+    [allowEmpty]="false"
+    [ngModel]="active()"
+    (ngModelChange)="pickCategory($event)"
+  />
+  <tx-select
+    class="shop__sort"
+    ariaLabel="Sort"
+    [options]="sorts"
+    optionLabel="label"
+    optionValue="value"
+    [ngModel]="sort()"
+    (ngModelChange)="pickSort($event)"
+  />
+</div>
+<p class="shop__count" aria-live="polite">{{ products().length }} {{ products().length === 1 ? 'piece' : 'pieces' }}</p>
+<div class="shop__grid">
+  @for (product of products(); track track(product); let index = $index) {
+    <shw-product-card [product]="product" [style.animation-delay.ms]="index * 60" />
+  }
+</div>

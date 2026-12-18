@@ -1,0 +1,15 @@
+@if (storeService.config()) {
+  <shw-site-header />
+  <main class="shell__main">
+    <router-outlet />
+  </main>
+  <shw-site-footer />
+  <shw-cart-drawer />
+  <shw-checkout-dialog />
+  <tx-toast position="bottom-center" />
+} @else {
+  <div class="shell__missing">
+    <h1>The store could not be loaded</h1>
+    <p>Check that <code>content/store.json</code> exists and is valid JSON.</p>
+  </div>
+}

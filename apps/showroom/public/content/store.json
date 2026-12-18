@@ -1,0 +1,864 @@
+{
+  "brand": {
+    "name": "Halden",
+    "tagline": "Objects for slow living",
+    "monogram": "H",
+    "primary": "amber",
+    "backdrop": ["#f4efe8", "#ddd3c6"],
+    "podium": "#efe7dd",
+    "footer": "Halden is a demo store of the Showroom template. Products, prices and people are made up; the 3D models are from Poly Haven (CC0).",
+    "surface": "stone"
+  },
+  "currency": "EUR",
+  "locale": "en-IE",
+  "checkout": {
+    "channels": ["email"],
+    "email": "orders@example.com",
+    "note": "No payment here: your order goes to the studio, and they reply within a day with payment and delivery details.",
+    "deliveries": [
+      {
+        "id": "standard",
+        "label": "Standard delivery, 5–8 days",
+        "price": 0
+      },
+      {
+        "id": "white-glove",
+        "label": "White-glove delivery and assembly",
+        "price": 79
+      },
+      {
+        "id": "pickup",
+        "label": "Pick up at the studio",
+        "price": 0
+      }
+    ]
+  },
+  "home": {
+    "hero": {
+      "product": "lounge-chair",
+      "eyebrow": "New · The Ostra collection",
+      "title": "Sit with it.",
+      "text": "Hand-finished furniture and objects, made to be lived with for decades. Turn them, recolour them, look closely — then make one yours.",
+      "cta": "Shop the collection"
+    },
+    "blocks": [
+      {
+        "type": "featured",
+        "title": "The collection",
+        "text": "Every piece is shown in 3D, in the colour you pick.",
+        "products": ["lounge-chair", "arm-chair", "vase", "side-table", "pendant-lamp", "pillows"]
+      },
+      {
+        "type": "features",
+        "items": [
+          {
+            "icon": "truck",
+            "title": "Free delivery in the EU",
+            "text": "On every order, with white-glove assembly if you like."
+          },
+          {
+            "icon": "refresh",
+            "title": "30 days to decide",
+            "text": "Live with it for a month. Not right? We collect it."
+          },
+          {
+            "icon": "shield",
+            "title": "10-year frame warranty",
+            "text": "Solid frames, replaceable parts, honest repairs."
+          },
+          {
+            "icon": "leaf",
+            "title": "Small workshops",
+            "text": "Made in batches by people whose names we know."
+          }
+        ]
+      },
+      {
+        "type": "story",
+        "eyebrow": "In the studio",
+        "title": "A chair that ages with you",
+        "text": "The Ostra is upholstered in full-grain aniline leather that darkens and softens with every year. Its moulded walnut shell is shaped by hand, and the five-star base turns without a sound.",
+        "product": "lounge-chair",
+        "cta": {
+          "label": "Configure the Ostra",
+          "url": "/p/lounge-chair"
+        }
+      },
+      {
+        "type": "testimonials",
+        "title": "Living with Halden",
+        "items": [
+          {
+            "quote": "It took over the corner by the window and now nobody else gets to sit in it.",
+            "name": "Mara L.",
+            "role": "Ostra Lounge Chair, Sage",
+            "rating": 5
+          },
+          {
+            "quote": "Seeing the vase in the actual colour before ordering made the decision easy.",
+            "name": "Jonas P.",
+            "role": "Mira Vase, Celadon",
+            "rating": 5
+          },
+          {
+            "quote": "Delivered, assembled and the packaging taken away. Exactly as promised.",
+            "name": "Aisling R.",
+            "role": "Lune Armchair",
+            "rating": 4.5
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "title": "Questions",
+        "items": [
+          {
+            "question": "How do I pay?",
+            "answer": "Place the order here and we reply within a day with a payment link and a delivery date. Nothing is charged before you confirm."
+          },
+          {
+            "question": "Are the colours on screen accurate?",
+            "answer": "The 3D models are lit like a photo studio and recoloured live, so they come close. Ask for free fabric and leather samples if you want to be sure."
+          },
+          {
+            "question": "Can I return a piece?",
+            "answer": "Yes, within 30 days of delivery. We collect it and refund the full price."
+          },
+          {
+            "question": "Do you ship outside the EU?",
+            "answer": "Not yet. Write to us and we will tell you when we do."
+          }
+        ]
+      },
+      {
+        "type": "newsletter",
+        "title": "Slow letters",
+        "text": "One letter a month: new pieces, workshop visits, no noise.",
+        "button": "Subscribe",
+        "email": "letters@example.com"
+      }
+    ]
+  },
+  "links": {
+    "name": "Halden Studio",
+    "bio": "Objects for slow living. Designed in a small studio, made in small workshops.",
+    "items": [
+      {
+        "label": "Shop the collection",
+        "url": "/shop",
+        "icon": "shopping-bag",
+        "note": "10 pieces in 3D"
+      },
+      {
+        "label": "New: the Ostra Lounge Chair",
+        "url": "/p/lounge-chair",
+        "icon": "star"
+      },
+      {
+        "label": "Journal",
+        "url": "https://example.com/journal",
+        "icon": "book"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://example.com/instagram",
+        "icon": "camera"
+      },
+      {
+        "label": "Write to us",
+        "url": "mailto:hello@example.com",
+        "icon": "envelope"
+      }
+    ],
+    "featured": ["lounge-chair", "vase", "pillows"]
+  },
+  "products": [
+    {
+      "id": "lounge-chair",
+      "name": "Ostra Lounge Chair",
+      "category": "Seating",
+      "price": 1290,
+      "compareAt": 1490,
+      "model": "models/lounge-chair.glb",
+      "short": "Moulded walnut shell, aniline leather, a five-star swivel base.",
+      "description": "A deep, enveloping seat for long evenings. The shell is moulded walnut veneer, the cushions full-grain aniline leather that grows softer with use, and the base turns smoothly on a steel bearing.",
+      "badge": "Bestseller",
+      "rating": 4.8,
+      "reviews": 124,
+      "hotspots": [
+        {
+          "at": [0.5, 0.62, 0.78],
+          "title": "Aniline leather",
+          "text": "Full-grain, vegetable-tanned and left open-pored, so it darkens beautifully over the years."
+        },
+        {
+          "at": [0.08, 0.5, 0.5],
+          "title": "Moulded walnut shell",
+          "text": "Seven layers of walnut veneer, pressed and shaped by hand."
+        },
+        {
+          "at": [0.5, 0.06, 0.92],
+          "title": "Swivel base",
+          "text": "Powder-coated steel on a silent bearing; turns a full circle."
+        }
+      ],
+      "options": [
+        {
+          "id": "leather",
+          "label": "Leather",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "cognac",
+              "label": "Cognac",
+              "color": "#8a5634"
+            },
+            {
+              "id": "espresso",
+              "label": "Espresso",
+              "color": "#3e2a20",
+              "look": {
+                "*": {
+                  "saturation": 0.75,
+                  "value": 0.48,
+                  "range": [0.45, 0.58],
+                  "below": [0.15, 0.2],
+                  "saturationBelow": [0.76, 0.81]
+                }
+              }
+            },
+            {
+              "id": "sage",
+              "label": "Sage",
+              "color": "#7d8a6a",
+              "price": 60,
+              "look": {
+                "*": {
+                  "hue": 0.17,
+                  "saturation": 0.42,
+                  "value": 0.95,
+                  "range": [0.45, 0.58],
+                  "below": [0.15, 0.2],
+                  "saturationBelow": [0.76, 0.81]
+                }
+              }
+            },
+            {
+              "id": "oxblood",
+              "label": "Oxblood",
+              "color": "#6b2423",
+              "price": 90,
+              "look": {
+                "*": {
+                  "hue": -0.05,
+                  "saturation": 1.15,
+                  "value": 0.7,
+                  "range": [0.45, 0.58],
+                  "below": [0.15, 0.2],
+                  "saturationBelow": [0.76, 0.81]
+                }
+              }
+            },
+            {
+              "id": "sand",
+              "label": "Sand",
+              "color": "#c7a985",
+              "price": 60,
+              "look": {
+                "*": {
+                  "hue": 0.02,
+                  "saturation": 0.55,
+                  "value": 1.6,
+                  "range": [0.45, 0.58],
+                  "below": [0.15, 0.2],
+                  "saturationBelow": [0.76, 0.81]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "base",
+          "label": "Base",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "swivel",
+              "label": "Swivel"
+            },
+            {
+              "id": "recline",
+              "label": "Swivel and recline",
+              "price": 140
+            }
+          ]
+        }
+      ],
+      "extras": [
+        {
+          "id": "care",
+          "label": "Leather care kit",
+          "price": 29
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 82 × D 86 × H 98 cm · seat height 42 cm · 24 kg"
+        },
+        {
+          "title": "Materials",
+          "text": "Walnut veneer shell, full-grain aniline leather, cold-cure foam, powder-coated steel base."
+        },
+        {
+          "title": "Care",
+          "text": "Dust with a dry cloth; feed the leather twice a year. Keep out of direct sun for the first months."
+        },
+        {
+          "title": "Delivery",
+          "text": "Made to order in 3–4 weeks; free white-glove delivery in the EU."
+        }
+      ]
+    },
+    {
+      "id": "arm-chair",
+      "name": "Lune Armchair",
+      "category": "Seating",
+      "price": 890,
+      "model": "models/arm-chair.glb",
+      "short": "Solid oak frame, loose leather cushions.",
+      "description": "An upright armchair with a light solid-oak frame and loose cushions you can turn and replace. Small enough for a reading corner, generous enough to sink into.",
+      "rating": 4.6,
+      "reviews": 58,
+      "hotspots": [
+        {
+          "at": [0.5, 0.55, 0.85],
+          "title": "Loose cushions",
+          "text": "Zipped covers over feather-wrapped foam; turn them to wear evenly."
+        },
+        {
+          "at": [0.06, 0.45, 0.4],
+          "title": "Solid oak frame",
+          "text": "Mortise-and-tenon joints, oiled by hand."
+        }
+      ],
+      "options": [
+        {
+          "id": "leather",
+          "label": "Cushions",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "black",
+              "label": "Black leather",
+              "color": "#1e1e1f"
+            },
+            {
+              "id": "cognac",
+              "label": "Cognac leather",
+              "color": "#8a5634",
+              "look": {
+                "modern_arm_chair_01_pillow": {
+                  "tint": "#a0603a",
+                  "tintAmount": 0.85,
+                  "gain": 9
+                }
+              }
+            },
+            {
+              "id": "forest",
+              "label": "Forest leather",
+              "color": "#2f4a3a",
+              "price": 40,
+              "look": {
+                "modern_arm_chair_01_pillow": {
+                  "tint": "#3f6a52",
+                  "tintAmount": 0.8,
+                  "gain": 9
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "frame",
+          "label": "Frame",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "oak",
+              "label": "Natural oak",
+              "color": "#b98a55"
+            },
+            {
+              "id": "walnut",
+              "label": "Walnut stain",
+              "color": "#5a3a24",
+              "price": 50,
+              "look": {
+                "modern_arm_chair_01_legs": {
+                  "saturation": 1.1,
+                  "value": 0.5,
+                  "range": [0.1, 0.3]
+                }
+              }
+            },
+            {
+              "id": "black",
+              "label": "Black oak",
+              "color": "#262321",
+              "price": 50,
+              "look": {
+                "modern_arm_chair_01_legs": {
+                  "saturation": 0.2,
+                  "value": 0.22,
+                  "range": [0.1, 0.3]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 66 × D 74 × H 82 cm · seat height 44 cm"
+        },
+        {
+          "title": "Materials",
+          "text": "Solid oak, semi-aniline leather, feather-wrapped foam."
+        },
+        {
+          "title": "Delivery",
+          "text": "In stock; ships in 3–5 days."
+        }
+      ]
+    },
+    {
+      "id": "sofa",
+      "name": "Marlow Chesterfield",
+      "category": "Seating",
+      "price": 2450,
+      "model": "models/sofa.glb",
+      "short": "Deep-buttoned leather, hand-tufted by one maker.",
+      "description": "A two-seat chesterfield with a low curved back, deep buttoning and turned legs. Every sofa is tufted by one maker over three days.",
+      "badge": "Made to order",
+      "rating": 4.9,
+      "reviews": 31,
+      "hotspots": [
+        {
+          "at": [0.5, 0.78, 0.55],
+          "title": "Hand tufting",
+          "text": "Each button is tied by hand; 64 of them on the back alone."
+        }
+      ],
+      "options": [
+        {
+          "id": "leather",
+          "label": "Leather",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "black",
+              "label": "Black",
+              "color": "#1c1c1d"
+            },
+            {
+              "id": "oxblood",
+              "label": "Oxblood",
+              "color": "#5e1f1f",
+              "price": 150,
+              "look": {
+                "*": {
+                  "tint": "#7a2a28",
+                  "tintAmount": 0.75,
+                  "gain": 16
+                }
+              }
+            },
+            {
+              "id": "bottle",
+              "label": "Bottle green",
+              "color": "#23402f",
+              "price": 150,
+              "look": {
+                "*": {
+                  "tint": "#2f5a42",
+                  "tintAmount": 0.75,
+                  "gain": 16
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 182 × D 88 × H 76 cm"
+        },
+        {
+          "title": "Delivery",
+          "text": "Made to order in 6–8 weeks."
+        }
+      ]
+    },
+    {
+      "id": "ottoman",
+      "name": "Puff Ottoman",
+      "category": "Seating",
+      "price": 390,
+      "model": "models/ottoman.glb",
+      "short": "A soft leather footstool that doubles as a seat.",
+      "description": "Generously padded and piped by hand, the Puff is a footstool, an extra seat and a tray table in one.",
+      "rating": 4.5,
+      "reviews": 42,
+      "options": [
+        {
+          "id": "leather",
+          "label": "Leather",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "espresso",
+              "label": "Espresso",
+              "color": "#2b2220"
+            },
+            {
+              "id": "cognac",
+              "label": "Cognac",
+              "color": "#8a5634",
+              "look": {
+                "*": {
+                  "tint": "#a0603a",
+                  "tintAmount": 0.8,
+                  "gain": 8
+                }
+              }
+            },
+            {
+              "id": "stone",
+              "label": "Stone",
+              "color": "#a59a8c",
+              "look": {
+                "*": {
+                  "tint": "#b9ad9c",
+                  "tintAmount": 0.85,
+                  "gain": 12
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 70 × D 55 × H 44 cm"
+        }
+      ]
+    },
+    {
+      "id": "side-table",
+      "name": "Fjell Side Table",
+      "category": "Tables",
+      "price": 340,
+      "model": "models/side-table.glb",
+      "short": "Two shelves of solid oak, joined without screws.",
+      "description": "A sturdy little table with a lower shelf for books and a top just the right height for a lamp and a cup.",
+      "rating": 4.7,
+      "reviews": 77,
+      "options": [
+        {
+          "id": "finish",
+          "label": "Finish",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "natural",
+              "label": "Natural oak",
+              "color": "#c08a4e"
+            },
+            {
+              "id": "smoked",
+              "label": "Smoked oak",
+              "color": "#6b4a32",
+              "price": 30,
+              "look": {
+                "*": {
+                  "saturation": 0.9,
+                  "value": 0.55
+                }
+              }
+            },
+            {
+              "id": "black",
+              "label": "Ebonised",
+              "color": "#24201d",
+              "price": 40,
+              "look": {
+                "*": {
+                  "saturation": 0.3,
+                  "value": 0.2
+                }
+              }
+            },
+            {
+              "id": "white",
+              "label": "White-washed",
+              "color": "#e2d6c6",
+              "price": 30,
+              "look": {
+                "*": {
+                  "tint": "#efe6da",
+                  "tintAmount": 0.6
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 50 × D 50 × H 55 cm"
+        }
+      ]
+    },
+    {
+      "id": "coffee-table",
+      "name": "Strata Coffee Table",
+      "category": "Tables",
+      "price": 760,
+      "model": "models/coffee-table.glb",
+      "short": "A concrete-look top on folded oak legs.",
+      "description": "A low table with a mineral top inlaid with oak, standing on two folded oak frames.",
+      "rating": 4.4,
+      "reviews": 19,
+      "details": [
+        {
+          "title": "Dimensions",
+          "text": "W 120 × D 60 × H 38 cm"
+        }
+      ]
+    },
+    {
+      "id": "vase",
+      "name": "Mira Vase",
+      "category": "Objects",
+      "price": 89,
+      "model": "models/vase.glb",
+      "short": "Wheel-thrown stoneware with a soft gloss glaze.",
+      "description": "Thrown on the wheel and glazed by hand, so no two are quite the same. Holds water for fresh flowers or stands on its own.",
+      "badge": "New",
+      "rating": 4.9,
+      "reviews": 203,
+      "hotspots": [
+        {
+          "at": [0.5, 0.92, 0.5],
+          "title": "Pinched lip",
+          "text": "Shaped with two fingers while the clay is still turning."
+        }
+      ],
+      "options": [
+        {
+          "id": "glaze",
+          "label": "Glaze",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "chalk",
+              "label": "Chalk",
+              "color": "#ece9e3"
+            },
+            {
+              "id": "celadon",
+              "label": "Celadon",
+              "color": "#8fb39f",
+              "look": {
+                "*": {
+                  "tint": "#7fa892",
+                  "tintAmount": 0.75
+                }
+              }
+            },
+            {
+              "id": "terracotta",
+              "label": "Terracotta",
+              "color": "#c4734f",
+              "look": {
+                "*": {
+                  "tint": "#b9694a",
+                  "tintAmount": 0.85
+                }
+              }
+            },
+            {
+              "id": "ink",
+              "label": "Ink",
+              "color": "#2c3d5c",
+              "price": 10,
+              "look": {
+                "*": {
+                  "tint": "#3a5482",
+                  "tintAmount": 0.9
+                }
+              }
+            },
+            {
+              "id": "blush",
+              "label": "Blush",
+              "color": "#e3b7ad",
+              "look": {
+                "*": {
+                  "tint": "#d9a89c",
+                  "tintAmount": 0.7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "m",
+              "label": "Medium, 28 cm"
+            },
+            {
+              "id": "l",
+              "label": "Large, 36 cm",
+              "price": 30
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Care",
+          "text": "Hand wash; dishwasher safe but the glaze stays brighter by hand."
+        }
+      ]
+    },
+    {
+      "id": "pendant-lamp",
+      "name": "Orb Pendant",
+      "category": "Lighting",
+      "price": 220,
+      "model": "models/pendant-lamp.glb",
+      "short": "Opal glass globe, brushed metal cap.",
+      "description": "A mouth-blown opal globe that spreads a soft, even light; the cap and cord in brushed metal.",
+      "rating": 4.6,
+      "reviews": 66,
+      "options": [
+        {
+          "id": "cord",
+          "label": "Cord length",
+          "type": "choice",
+          "choices": [
+            {
+              "id": "1m",
+              "label": "1 m"
+            },
+            {
+              "id": "2m",
+              "label": "2 m",
+              "price": 15
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Bulb",
+          "text": "E27, LED up to 8 W (not included)."
+        }
+      ]
+    },
+    {
+      "id": "succulent",
+      "name": "Haworthia in Clay",
+      "category": "Objects",
+      "price": 39,
+      "model": "models/succulent.glb",
+      "short": "A zebra plant in a hand-turned clay pot.",
+      "description": "Hardy, slow and patient: water it once every two weeks and it will be with you for years.",
+      "rating": 4.8,
+      "reviews": 88,
+      "details": [
+        {
+          "title": "Care",
+          "text": "Bright light, no direct midday sun; let the soil dry out between waterings."
+        }
+      ]
+    },
+    {
+      "id": "pillows",
+      "name": "Zig Cushions, set of two",
+      "category": "Textiles",
+      "price": 69,
+      "model": "models/pillows.glb",
+      "short": "Woven zigzag cotton, feather inner.",
+      "description": "Two cushions in a jacquard-woven cotton with a bold zigzag, filled with recycled feather.",
+      "rating": 4.5,
+      "reviews": 51,
+      "options": [
+        {
+          "id": "colourway",
+          "label": "Colourway",
+          "type": "swatch",
+          "choices": [
+            {
+              "id": "ember",
+              "label": "Ember",
+              "color": "#c8562c"
+            },
+            {
+              "id": "tide",
+              "label": "Tide",
+              "color": "#2f6f8f",
+              "look": {
+                "*": {
+                  "hue": 0.55,
+                  "range": [0.1, 0.3]
+                }
+              }
+            },
+            {
+              "id": "moss",
+              "label": "Moss",
+              "color": "#5f7a3a",
+              "look": {
+                "*": {
+                  "hue": 0.2,
+                  "saturation": 0.8,
+                  "range": [0.1, 0.3]
+                }
+              }
+            },
+            {
+              "id": "plum",
+              "label": "Plum",
+              "color": "#7a3a6a",
+              "look": {
+                "*": {
+                  "hue": 0.85,
+                  "saturation": 0.8,
+                  "range": [0.1, 0.3]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "details": [
+        {
+          "title": "Size",
+          "text": "45 × 45 cm each; covers are washable at 30°."
+        }
+      ]
+    }
+  ]
+}

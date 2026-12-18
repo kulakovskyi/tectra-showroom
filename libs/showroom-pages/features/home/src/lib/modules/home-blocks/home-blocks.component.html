@@ -1,0 +1,115 @@
+@for (block of blocks(); track $index) {
+  @switch (block.type) {
+    @case ('featured') {
+      <section class="block block--featured" id="collection">
+        <div class="block__head">
+          <h2 class="block__title">{{ block.title }}</h2>
+          @if (block.text) {
+            <p class="block__text">{{ block.text }}</p>
+          }
+          <a txButton text rounded routerLink="/shop" icon="arrow-right" class="block__more">See all</a>
+        </div>
+        <div class="featured__grid">
+          @for (product of productsOf(block.products); track track(product)) {
+            <shw-product-card [product]="product" />
+          }
+        </div>
+      </section>
+    }
+    @case ('features') {
+      <section class="block block--features">
+        @for (item of block.items; track item.title) {
+          <div class="feature">
+            <span class="feature__icon"><tx-icon [name]="item.icon" /></span>
+            <h3 class="feature__title">{{ item.title }}</h3>
+            <p class="feature__text">{{ item.text }}</p>
+          </div>
+        }
+      </section>
+    }
+    @case ('story') {
+      <section class="block block--story">
+        <div class="story__image">
+          @if (storyImage(block.product); as image) {
+            <img [src]="image" alt="" width="640" height="640" />
+          }
+        </div>
+        <div class="story__copy">
+          @if (block.eyebrow) {
+            <p class="story__eyebrow">{{ block.eyebrow }}</p>
+          }
+          <h2 class="story__title">{{ block.title }}</h2>
+          <p class="story__text">{{ block.text }}</p>
+          @if (block.cta) {
+            <a txButton rounded size="large" [routerLink]="block.cta.url">{{ block.cta.label }}</a>
+          }
+        </div>
+      </section>
+    }
+    @case ('testimonials') {
+      <section class="block block--testimonials">
+        @if (block.title) {
+          <h2 class="block__title">{{ block.title }}</h2>
+        }
+        <div class="quotes">
+          @for (item of block.items; track item.name) {
+            <figure class="quote">
+              @if (item.rating) {
+                <tx-rating [ngModel]="item.rating" readonly allowHalf size="small" [ariaLabel]="item.rating + ' out of 5'" />
+              }
+              <blockquote>“{{ item.quote }}”</blockquote>
+              <figcaption>
+                <strong>{{ item.name }}</strong>
+                @if (item.role) {
+                  <span>{{ item.role }}</span>
+                }
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </section>
+    }
+    @case ('faq') {
+      <section class="block block--faq">
+        @if (block.title) {
+          <h2 class="block__title">{{ block.title }}</h2>
+        }
+        <tx-accordion class="faq">
+          @for (item of block.items; track item.question; let index = $index) {
+            <tx-accordion-panel [value]="'' + index">
+              <tx-accordion-header>{{ item.question }}</tx-accordion-header>
+              <tx-accordion-content>{{ item.answer }}</tx-accordion-content>
+            </tx-accordion-panel>
+          }
+        </tx-accordion>
+      </section>
+    }
+    @case ('newsletter') {
+      <section class="block block--newsletter">
+        <h2 class="block__title">{{ block.title }}</h2>
+        @if (block.text) {
+          <p class="block__text">{{ block.text }}</p>
+        }
+        @if (subscribed()) {
+          <p class="newsletter__done"><tx-icon name="check-circle" /> Your e-mail app has the request ready — send it and you are in.</p>
+        } @else {
+          <form class="newsletter__form" (ngSubmit)="subscribe()">
+            <input
+              txInput
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              aria-label="E-mail"
+              required
+              [ngModel]="email()"
+              (ngModelChange)="email.set($event)"
+            />
+            <a txButton rounded [href]="subscribeLink(block)" [class.newsletter__disabled]="!email().includes('@')" (click)="subscribe()">{{
+              block.button
+            }}</a>
+          </form>
+        }
+      </section>
+    }
+  }
+}
