@@ -33,6 +33,7 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
 - **A shop.** Categories, sorting and product cards whose pictures the 3D stage paints, in the default colour, at load.
 - **A cart and a checkout without a server.** The cart stays in the browser. A three-step checkout (details, delivery, send) prepares the order as an e-mail, a WhatsApp message or a Telegram message to the shop — no payment provider, no backend, nothing to keep running.
 - **A home page from blocks.** A hero with the product in 3D and a colour picker right in it, then any of: collection, features, shop the look, story, testimonials, FAQ, newsletter.
+- **Five 3D apps.** A room planner you can walk through, a live globe with real day and night, the space station and weather, a music studio whose beat drives a 3D stage, a rainy focus room with a timer and tasks that grow plants, and 3D postcards you send as a link — all at `/apps`, all on tectra.
 - **A link-in-bio page.** Your links, a turning product and your favourites, for the profile link on social networks.
 - **Fast.** 113 kB (gzip) to first paint; three.js and the models load after the page is up. Each model is 0.2–0.9 MB.
 
@@ -44,6 +45,14 @@ It is also a showcase of [tectra](https://tectra-ng.com): the configurator, cart
   <tr>
     <td><img src="docs/screens/recolor.jpg" alt="The lounge chair recoloured in sage and oxblood while the walnut shell stays walnut" /></td>
     <td><img src="docs/screens/shop.jpg" alt="The shop with tables, a vase, a pendant lamp and cushions" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screens/apps.jpg" alt="The apps launcher with the room planner" /></td>
+    <td><img src="docs/screens/globe.jpg" alt="The live globe with Warsaw's weather and the space station" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screens/studio.jpg" alt="The music studio playing, its 3D stage glowing" /></td>
+    <td><img src="docs/screens/focus.jpg" alt="The focus room with rain on the window and a timer" /></td>
   </tr>
   <tr>
     <td><img src="docs/screens/room.jpg" alt="The salon chair in a furnished room at real size" /></td>
@@ -189,8 +198,10 @@ Values are in linear colour. To find limits for your texture, compare the satura
 apps/showroom                      the Angular app shell; public/ holds content/store.json, models/ and env/
 libs/showroom-engine/core          types, the recolour shader, look helpers
 libs/showroom-engine/stage         ShowroomStage: studio, podium, shadow, orbit camera, swaps, hotspots, snapshots
+libs/showroom-engine/scene         SceneHost: renderer, frame loop, models, HDRI light and rooms for the apps
+libs/showroom-engine/planner|globe|sound|focus|postcard   the five app engines
 libs/showroom-pages/shared/...     app core (theme from the brand), store + cart + stage services, header, footer, product card
-libs/showroom-pages/features/...   home, shop, product, cart and checkout, links
+libs/showroom-pages/features/...   home, shop, product, cart and checkout, links, apps and the five app pages
 libs/showroom-pages/shell          layout and routes
 ```
 
@@ -205,7 +216,7 @@ Details and rules: [ARCHITECTURE.md](ARCHITECTURE.md). Contributions: [CONTRIBUT
 
 ## Credits
 
-The demo store, Halden, and its people are made up. The 3D models, the light and the room textures are from [Poly Haven](https://polyhaven.com) (CC0) — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+The demo store, Halden, and its people are made up. The 3D models, the light and the room textures are from [Poly Haven](https://polyhaven.com) (CC0), the Earth maps from [NASA Visible Earth](https://visibleearth.nasa.gov), live weather from [Open-Meteo](https://open-meteo.com) and the space station's position from [wheretheiss.at](https://wheretheiss.at) — see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## License
 

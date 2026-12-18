@@ -4,11 +4,16 @@ Showroom is MIT licensed (see [LICENSE](LICENSE)). It ships or builds on the fol
 
 ## 3D models and lighting
 
-| Assets                                                                                                                                 | Source                              | License | Notice                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ------- | ---------------------------------------------------------- |
-| Twenty furniture and decor models (`models/*.glb`), two HDRIs (`env/*.hdr`) and the room's floor and wall textures (`textures/*.webp`) | [Poly Haven](https://polyhaven.com) | CC0 1.0 | [licenses/poly-haven-CC0.txt](licenses/poly-haven-CC0.txt) |
+| Assets                                                                                                                                                     | Source                                              | License              | Notice                                                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | -------------------- | ---------------------------------------------------------- |
+| Thirty furniture, decor and table models (`models/*.glb`), two HDRIs (`env/*.hdr`) and the floor and wall textures (`textures/floor-*`, `textures/wall-*`) | [Poly Haven](https://polyhaven.com)                 | CC0 1.0              | [licenses/poly-haven-CC0.txt](licenses/poly-haven-CC0.txt) |
+| Earth by day and at night (`textures/earth-*.webp`)                                                                                                        | [NASA Visible Earth](https://visibleearth.nasa.gov) | Public domain (NASA) | [licenses/nasa-earth.txt](licenses/nasa-earth.txt)         |
 
 The models were re-encoded with glTF-Transform (meshopt compression, WebP textures) by `scripts/optimize-models.mjs`, which downloads them from the Poly Haven API.
+
+## Live data
+
+The Live globe asks [Open-Meteo](https://open-meteo.com) (CC BY 4.0) for the weather of the city you pick and [wheretheiss.at](https://wheretheiss.at) for the position of the space station. Nothing about the visitor is sent: only the coordinates of the chosen city.
 
 ## Bundled into the site
 

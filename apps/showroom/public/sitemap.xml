@@ -3,4 +3,10 @@
   <url><loc>https://showroom.tectra-ng.com/</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://showroom.tectra-ng.com/shop</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://showroom.tectra-ng.com/links</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://showroom.tectra-ng.com/apps</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://showroom.tectra-ng.com/apps/planner</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://showroom.tectra-ng.com/apps/globe</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://showroom.tectra-ng.com/apps/studio</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://showroom.tectra-ng.com/apps/focus</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://showroom.tectra-ng.com/apps/postcard</loc><changefreq>monthly</changefreq></url>
 </urlset>

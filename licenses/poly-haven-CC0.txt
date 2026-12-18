@@ -26,6 +26,16 @@ apps/showroom/public/models/decor-painting.glb — Fancy Picture Frame 01   http
 apps/showroom/public/env/room.hdr             — Lebombo (HDRI)            https://polyhaven.com/a/lebombo
 apps/showroom/public/textures/floor-*.webp    — Herringbone Parquet       https://polyhaven.com/a/herringbone_parquet
 apps/showroom/public/textures/wall-*.webp     — Beige Wall 001            https://polyhaven.com/a/beige_wall_001
+apps/showroom/public/models/desk.glb         — Metal Office Desk          https://polyhaven.com/a/metal_office_desk
+apps/showroom/public/models/laptop.glb       — Classic Laptop             https://polyhaven.com/a/classic_laptop
+apps/showroom/public/models/desk-lamp.glb    — Desk Lamp Arm 01           https://polyhaven.com/a/desk_lamp_arm_01
+apps/showroom/public/models/alarm-clock.glb  — Alarm Clock 01             https://polyhaven.com/a/alarm_clock_01
+apps/showroom/public/models/notebook.glb     — Binder Notebook            https://polyhaven.com/a/binder_notebook
+apps/showroom/public/models/bookshelf.glb    — Wooden Bookshelf Worn      https://polyhaven.com/a/wooden_bookshelf_worn
+apps/showroom/public/models/work-chair.glb   — Gallinera Chair            https://polyhaven.com/a/gallinera_chair
+apps/showroom/public/models/cake.glb         — Strawberry Chocolate Cake  https://polyhaven.com/a/strawberry_chocolate_cake
+apps/showroom/public/models/candles.glb      — Brass Candleholders        https://polyhaven.com/a/brass_candleholders
+apps/showroom/public/models/candlestick.glb  — Wooden Candlestick         https://polyhaven.com/a/wooden_candlestick
 
 No attribution is required; it is given anyway, with thanks to Poly Haven and its artists.
 Changes: the models were re-encoded with glTF-Transform (meshopt, WebP textures at 1K; floor and wall textures converted to WebP) and are

@@ -1,0 +1,10 @@
+export const EARTH_DAY = 'textures/earth-day.webp';
+export const EARTH_NIGHT = 'textures/earth-night.webp';
+export const EARTH_RADIUS_KM = 6371;
+export const CLOUD_LIFT = 1.012;
+export const ATMOSPHERE_SCALE = 1.16;
+export const STAR_COUNT = 4000;
+export const FOCUS_DISTANCE = 2.6;
+export const HOME_DISTANCE = 3.6;
+export const FLY_SECONDS = 1.6;
+export const DEGREE = Math.PI / 180;

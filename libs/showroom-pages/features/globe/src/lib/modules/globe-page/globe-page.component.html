@@ -1,0 +1,140 @@
+<section class="shw-app globe" aria-label="Live globe">
+  <div class="shw-app__stage" #stage></div>
+
+  @if (!ready()) {
+    <div class="globe__loading"><tx-progress-spinner size="small" ariaLabel="Loading the Earth" /> Loading the Earth…</div>
+  }
+
+  <aside class="shw-panel globe__city" aria-label="City">
+    <div>
+      <h1 class="shw-panel__title">Live globe</h1>
+      <p class="globe__clock">{{ utc() }} UTC · {{ shiftLabel() }}</p>
+    </div>
+    <tx-select
+      [options]="cities"
+      optionLabel="name"
+      optionValue="id"
+      [ngModel]="cityId()"
+      (ngModelChange)="pickCity($event)"
+      filter
+      placeholder="Pick a city"
+      filterPlaceholder="Search cities"
+      ariaLabel="City"
+    />
+    @if (city(); as city) {
+      <div class="weather" aria-live="polite">
+        @if (weather(); as weather) {
+          <div class="weather__now">
+            <span class="weather__icon"><tx-icon [name]="look().icon" /></span>
+            <div>
+              <p class="weather__temp">{{ round(weather.temperature) }}°</p>
+              <p class="weather__text">{{ look().text }} · feels {{ round(weather.feels) }}°</p>
+            </div>
+            <p class="weather__time">{{ localTime() }}</p>
+          </div>
+          <dl class="weather__facts">
+            <div>
+              <dt>Wind</dt>
+              <dd>{{ round(weather.wind) }} km/h</dd>
+            </div>
+            <div>
+              <dt>Humidity</dt>
+              <dd>{{ weather.humidity }}%</dd>
+            </div>
+            <div>
+              <dt>Sunrise</dt>
+              <dd>{{ timeOf(weather.sunrise) }}</dd>
+            </div>
+            <div>
+              <dt>Sunset</dt>
+              <dd>{{ timeOf(weather.sunset) }}</dd>
+            </div>
+          </dl>
+          <p class="weather__day"><tx-icon name="sun" /> {{ daylight() }} of daylight in {{ city.name }}</p>
+        } @else if (weatherState() === 'error') {
+          <p class="weather__error">The weather service did not answer. Try again in a moment.</p>
+        } @else {
+          <tx-skeleton height="96px" width="100%" borderRadius="14px" />
+        }
+      </div>
+    } @else {
+      <p class="globe__tip">Pick a city here or tap a gold dot on the globe for its weather, time and daylight.</p>
+    }
+  </aside>
+
+  <aside class="shw-panel globe__controls" aria-label="Layers and time">
+    <p class="shw-panel__label">Layers</p>
+    <div class="shw-panel__row">
+      <tx-toggle-button
+        size="small"
+        onLabel="Clouds"
+        offLabel="Clouds"
+        onIcon="cloud"
+        offIcon="cloud"
+        [ngModel]="layers().clouds"
+        (ngModelChange)="toggle('clouds', $event)"
+      />
+      <tx-toggle-button
+        size="small"
+        onLabel="City lights"
+        offLabel="City lights"
+        onIcon="lightbulb"
+        offIcon="lightbulb"
+        [ngModel]="layers().lights"
+        (ngModelChange)="toggle('lights', $event)"
+      />
+      <tx-toggle-button
+        size="small"
+        onLabel="Station"
+        offLabel="Station"
+        onIcon="rocket"
+        offIcon="rocket"
+        [ngModel]="layers().station"
+        (ngModelChange)="toggle('station', $event)"
+      />
+    </div>
+    <div class="globe__time">
+      <p class="shw-panel__label">Time · {{ shiftLabel() }}</p>
+      @if (shift() !== 0) {
+        <button txButton text size="small" (click)="setShift(0)">Back to now</button>
+      }
+    </div>
+    <tx-slider
+      [ngModel]="shift()"
+      (ngModelChange)="setShift($event)"
+      [min]="-shiftLimit"
+      [max]="shiftLimit"
+      [step]="1"
+      ariaLabel="Hours from now"
+    />
+  </aside>
+
+  @if (station(); as station) {
+    <aside class="shw-panel globe__station" aria-label="International Space Station">
+      <div class="globe__station-head">
+        <p class="shw-panel__label"><tx-icon name="rocket" /> Space station · live</p>
+        <button txButton text rounded size="small" icon="search" (click)="findStation()">Find</button>
+      </div>
+      <dl class="weather__facts">
+        <div>
+          <dt>Over</dt>
+          <dd>{{ degrees(station.lat, 'N', 'S') }}, {{ degrees(station.lon, 'E', 'W') }}</dd>
+        </div>
+        <div>
+          <dt>Height</dt>
+          <dd>{{ round(station.altitude) }} km</dd>
+        </div>
+        <div>
+          <dt>Speed</dt>
+          <dd>{{ round(station.velocity) }} km/h</dd>
+        </div>
+        <div>
+          <dt>In</dt>
+          <dd>{{ station.visibility === 'daylight' ? 'sunlight' : 'Earth’s shadow' }}</dd>
+        </div>
+      </dl>
+    </aside>
+  }
+
+  <p class="shw-hint">Drag to turn the Earth · scroll to zoom · tap a gold dot</p>
+</section>

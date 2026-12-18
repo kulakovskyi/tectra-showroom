@@ -29,7 +29,7 @@
         </header>
         @let shot = lookOf($index);
         @let items = placed(block.items);
-        <div class="look__frame" [class.look__frame--ready]="!!shot?.image" (click)="openDot.set(null)">
+        <div class="look__frame" [class.look__frame--ready]="!!shot?.image">
           @if (shot?.image) {
             <img class="look__image" [src]="shot!.image" alt="A living room furnished with pieces from the collection" />
             @for (item of items; track item.product.id; let i = $index) {

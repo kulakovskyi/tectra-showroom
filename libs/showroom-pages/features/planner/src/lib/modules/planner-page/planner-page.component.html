@@ -1,0 +1,180 @@
+<section class="shw-app planner" aria-label="Room planner">
+  <div class="shw-app__stage" #stage></div>
+
+  @if (!ready()) {
+    <div class="planner__loading"><tx-progress-spinner size="small" ariaLabel="Loading the room" /> Setting up the room…</div>
+  }
+
+  <ng-template #catalogList>
+    <ul class="catalog" role="list">
+      @for (product of catalog(); track product.id) {
+        <li>
+          <button class="catalog__item" type="button" (click)="addProduct(product)" [attr.aria-label]="'Add ' + product.name">
+            <span class="catalog__thumb">
+              @if (thumb(product)) {
+                <img [src]="thumb(product)" alt="" />
+              }
+            </span>
+            <span class="catalog__info">
+              <span class="catalog__name">{{ product.name }}</span>
+              <span class="catalog__meta">{{ sizeOf(product) }} · {{ price(product.price) }}</span>
+            </span>
+            <tx-icon class="catalog__add" name="plus" />
+          </button>
+        </li>
+      }
+    </ul>
+  </ng-template>
+
+  <aside class="shw-panel planner__catalog" aria-label="Pieces">
+    <p class="shw-panel__label">Add to the room</p>
+    <ng-container [ngTemplateOutlet]="catalogList" />
+  </aside>
+
+  <tx-drawer [visible]="catalogOpen()" (visibleChange)="catalogOpen.set($event)" position="bottom" header="Add to the room">
+    <ng-container [ngTemplateOutlet]="catalogList" />
+  </tx-drawer>
+
+  <aside class="shw-panel planner__room" aria-label="Room">
+    <div class="planner__room-head">
+      <h1 class="shw-panel__title">Room planner</h1>
+      <tx-select-button
+        size="small"
+        ariaLabel="View"
+        [options]="views"
+        [allowEmpty]="false"
+        [ngModel]="view()"
+        (ngModelChange)="setView($event)"
+      />
+    </div>
+    <div class="planner__size">
+      <div class="planner__field">
+        <span class="shw-panel__label">Width, m</span>
+        <tx-input-number
+          [ngModel]="width()"
+          (ngModelChange)="setWidth($event)"
+          [min]="limits.min"
+          [max]="limits.max"
+          [step]="limits.step"
+          [minFractionDigits]="1"
+          [maxFractionDigits]="1"
+          showButtons
+          placeholder="5.0"
+          ariaLabel="Room width in metres"
+        />
+      </div>
+      <div class="planner__field">
+        <span class="shw-panel__label">Depth, m</span>
+        <tx-input-number
+          [ngModel]="depth()"
+          (ngModelChange)="setDepth($event)"
+          [min]="limits.min"
+          [max]="limits.max"
+          [step]="limits.step"
+          [minFractionDigits]="1"
+          [maxFractionDigits]="1"
+          showButtons
+          placeholder="4.0"
+          ariaLabel="Room depth in metres"
+        />
+      </div>
+    </div>
+    <div class="planner__light">
+      <span class="shw-panel__label">Light · {{ hourLabel() }}</span>
+      <tx-slider [ngModel]="hour()" (ngModelChange)="setHour($event)" [min]="0" [max]="24" [step]="0.25" ariaLabel="Hour of the day" />
+    </div>
+  </aside>
+
+  <aside class="shw-panel planner__estimate" aria-label="Estimate">
+    <div class="planner__numbers">
+      <div>
+        <p class="shw-panel__label">Pieces</p>
+        <p class="planner__number">{{ pieces().length }}</p>
+      </div>
+      <div>
+        <p class="shw-panel__label">Floor</p>
+        <p class="planner__number">{{ area() }} m²</p>
+      </div>
+      <div>
+        <p class="shw-panel__label">Total</p>
+        <p class="planner__number">{{ price(total()) }}</p>
+      </div>
+    </div>
+    <div class="shw-panel__row">
+      <button txButton size="small" rounded icon="shopping-bag" [disabled]="pieces().length === 0" (click)="addAllToCart()">
+        Add all to cart
+      </button>
+      <button txButton size="small" rounded outlined severity="secondary" icon="share-alt" (click)="share()">Share</button>
+      <button
+        txButton
+        size="small"
+        rounded
+        text
+        severity="secondary"
+        icon="trash"
+        aria-label="Clear the room"
+        txTooltip="Clear the room"
+        [disabled]="pieces().length === 0"
+        (click)="clear()"
+      ></button>
+    </div>
+  </aside>
+
+  <button class="planner__open-catalog" txButton rounded icon="plus" (click)="catalogOpen.set(true)">Add a piece</button>
+
+  @if (selectedProduct(); as product) {
+    <div class="shw-panel planner__selection" role="toolbar" [attr.aria-label]="product.name">
+      <span class="planner__selection-name">{{ product.name }}</span>
+      <button
+        txButton
+        text
+        rounded
+        size="small"
+        icon="rotate-left"
+        aria-label="Turn left"
+        txTooltip="Turn left (Shift R)"
+        (click)="turn(-15)"
+      ></button>
+      <button
+        txButton
+        text
+        rounded
+        size="small"
+        icon="rotate-right"
+        aria-label="Turn right"
+        txTooltip="Turn right (R)"
+        (click)="turn(15)"
+      ></button>
+      <button txButton text rounded size="small" icon="copy" aria-label="Duplicate" txTooltip="Duplicate" (click)="duplicate()"></button>
+      <a
+        txButton
+        text
+        rounded
+        size="small"
+        icon="external-link"
+        aria-label="Open in the shop"
+        txTooltip="Open in the shop"
+        [routerLink]="['/p', product.id]"
+      ></a>
+      <button
+        txButton
+        text
+        rounded
+        size="small"
+        severity="danger"
+        icon="trash"
+        aria-label="Remove"
+        txTooltip="Remove (Delete)"
+        (click)="remove()"
+      ></button>
+    </div>
+  }
+
+  <p class="shw-hint">
+    @if (view() === 'walk') {
+      Drag to look around · W A S D or arrows to walk
+    } @else {
+      Drag a piece to move it · R to turn · drag the floor to look around
+    }
+  </p>
+</section>

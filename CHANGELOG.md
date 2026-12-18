@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- Apps: a launcher at `/apps` and five 3D apps next to the shop, each its own engine library and feature.
+- Room planner: set the size of a room, add any piece from the collection, drag and turn it, light it for any hour, walk through it at eye level; the estimate, a cart button, a saved plan and a share link.
+- Live globe: the Earth right now — day and night from the sun's real position, NASA city lights, drifting clouds, the International Space Station on its orbit, and weather, local time and daylight for thirty cities.
+- Music studio: a 16-step groovebox with synthesised drums, bass and lead, tempo, swing, echo, space and brightness, presets, a mixer and a share link — and a 3D stage with bloom that dances to it.
+- Focus room: a cosy desk by a rainy window, a focus timer with breaks, tasks and notes; every finished task grows a plant on the sill, the light follows your clock, and soft rain can play.
+- 3D postcard: a card that stands on a table and opens into a scene with snow, petals, confetti or fireflies; pick decorations, write a message and send it as a link that opens the same card.
+- A shared scene base (renderer, loop, models, light, rooms) for every 3D app, and a wider field of view in portrait.
+- The Saved filter in the shop.
+
 ## 0.2.0
 
 - Eight more pieces: a rocking chair, a dining chair, a salon chair, a pedestal table, two vases, an oil lamp and a mantel clock — eighteen in all.

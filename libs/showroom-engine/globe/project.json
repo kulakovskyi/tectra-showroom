@@ -1,0 +1,12 @@
+{
+  "name": "showroom-engine-globe",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/showroom-engine/globe/src",
+  "prefix": "shw",
+  "projectType": "library",
+  "tags": [
+    "type:util",
+    "scope:showroom"
+  ],
+  "targets": {}
+}

@@ -11,16 +11,30 @@
     [ngModel]="active()"
     (ngModelChange)="pickCategory($event)"
   />
-  <tx-select
-    class="shop__sort"
-    ariaLabel="Sort"
-    placeholder="Sort by"
-    [options]="sorts"
-    optionLabel="label"
-    optionValue="value"
-    [ngModel]="sort()"
-    (ngModelChange)="pickSort($event)"
-  />
+  <div class="shop__right">
+    <button
+      txButton
+      rounded
+      size="small"
+      severity="secondary"
+      [outlined]="!showSaved()"
+      [icon]="showSaved() ? 'heart-fill' : 'heart'"
+      [attr.aria-pressed]="showSaved()"
+      (click)="onlySaved.set(!showSaved())"
+    >
+      Saved · {{ wishlistService.count() }}
+    </button>
+    <tx-select
+      class="shop__sort"
+      ariaLabel="Sort"
+      placeholder="Sort by"
+      [options]="sorts"
+      optionLabel="label"
+      optionValue="value"
+      [ngModel]="sort()"
+      (ngModelChange)="pickSort($event)"
+    />
+  </div>
 </div>
 <p class="shop__count" aria-live="polite">{{ products().length }} {{ products().length === 1 ? 'piece' : 'pieces' }}</p>
 @if (showSaved() && products().length === 0) {

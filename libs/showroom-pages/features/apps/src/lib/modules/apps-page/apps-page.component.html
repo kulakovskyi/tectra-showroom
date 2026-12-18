@@ -1,0 +1,28 @@
+<header class="apps__head">
+  <p class="apps__eyebrow">Apps</p>
+  <h1 class="apps__title">Five small worlds to play in</h1>
+  <p class="apps__text">
+    Everything here runs in the browser, in 3D, built with tectra and three.js. Nothing to install, nothing to sign up for.
+  </p>
+</header>
+<div class="apps__grid">
+  @for (app of apps; track app.id; let first = $first) {
+    <a class="app" [class.app--wide]="first" [routerLink]="['/apps', app.id]" [style.--app-tint]="app.tint">
+      <div class="app__picture">
+        <img [src]="app.image" [alt]="app.name" [attr.loading]="first ? 'eager' : 'lazy'" />
+      </div>
+      <div class="app__body">
+        <span class="app__icon"><tx-icon [name]="app.icon" /></span>
+        <h2 class="app__name">{{ app.name }}</h2>
+        <p class="app__tagline">{{ app.tagline }}</p>
+        <p class="app__text">{{ app.text }}</p>
+        <div class="app__tags">
+          @for (tag of app.tags; track tag) {
+            <tx-tag [value]="tag" rounded size="small" severity="secondary" />
+          }
+        </div>
+        <span class="app__open">Open <tx-icon name="arrow-right" /></span>
+      </div>
+    </a>
+  }
+</div>

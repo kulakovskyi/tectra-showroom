@@ -3,7 +3,9 @@
   <main class="shell__main">
     <router-outlet />
   </main>
-  <shw-site-footer />
+  @if (!inApp()) {
+    <shw-site-footer />
+  }
   <shw-cart-drawer />
   <shw-checkout-dialog />
   <tx-toast position="bottom-center" />

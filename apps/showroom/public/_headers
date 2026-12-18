@@ -21,3 +21,6 @@
 
 /content/*
   Cache-Control: no-cache
+
+/apps/*.webp
+  Cache-Control: public, max-age=604800
